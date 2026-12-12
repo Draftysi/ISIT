@@ -1,0 +1,4 @@
+storage/
+results/
+*.log
+.env

@@ -1,0 +1,1 @@
+Docker VM: CPUs=16 RAM bytes=8132628480
