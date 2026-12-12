@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START a9929b75c7b8e3df report attempt=1
+DONE a9929b75c7b8e3df 0.02 s
+Worker stopped
