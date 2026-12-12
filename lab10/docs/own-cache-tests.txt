@@ -1,0 +1,40 @@
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+Cache keys removed: 7
+Database reset successfully.
+[PASS] Rooms list | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] Rooms TTL | expected: 1..300 seconds | actual: 300
+[PASS] Auth before cache | expected: 401 | actual: 401
+[PASS] Booking card | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] Card TTL | expected: 1..60 seconds | actual: 60
+[PASS] Paginated list | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] List count | expected: 2 rows, total 5 | actual: [2,5]
+[PASS] Filter isolation | expected: two MISS, different room IDs | actual: ["MISS","MISS",[1],[2]]
+[PASS] Search isolation | expected: two MISS, IDs 1 and 2 | actual: ["MISS","MISS",[1],[2]]
+[PASS] Offset isolation | expected: MISS, IDs 3 and 2 | actual: ["MISS",[3,2]]
+[PASS] Debug bypass | expected: 200 BYPASS, identical data | actual: [200,"BYPASS",true]
+[PASS] TTL expiry | expected: MISS after expiry | actual: MISS
+[PASS] Report | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] POST invalidates list | expected: 201, MISS, new ID first | actual: [201,"MISS",6]
+[PASS] POST invalidates report | expected: MISS, total increases by 1 | actual: ["MISS",6]
+[PASS] Fresh overlap check | expected: 422 | actual: 422
+[PASS] New booking card | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] PATCH invalidates card | expected: 200, old key absent, MISS cancelled | actual: [200,0,"MISS","cancelled"]
+[PASS] PATCH invalidates list and report | expected: MISS/MISS, new status, cancelled count 1 | actual: ["MISS","MISS","cancelled",1]
+[PASS] DELETE invalidates all booking data | expected: 204, 404, report/list MISS, total restored | actual: [204,404,"MISS","MISS",5]
+[PASS] POST room invalidates directory and report | expected: 201, MISS/MISS, 6 rooms, old key absent | actual: [201,"MISS","MISS",6,0]
+[PASS] PATCH room refreshes report | expected: 200, MISS/MISS, T602 | actual: [200,"MISS","MISS",["101","204","305","402","503","T602"]]
+[PASS] DELETE room refreshes data | expected: 204, MISS/MISS, 5 rooms | actual: [204,"MISS","MISS",5]
+[PASS] Owner deletion and token revocation | expected: 204, MISS, user_id null, 401 | actual: [204,"MISS",null,401]
+[PASS] Advanced hit ratio | expected: 12 HIT/MISS responses; Redis hit delta > 0 | actual: HTTP HIT=11 MISS=1; Redis hits=11 misses=1 ratio=91.67%
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+Cache keys removed: 13
+Database reset successfully.
+Total: 25
+Passed: 25
+Failed: 0

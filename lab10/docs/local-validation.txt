@@ -1,0 +1,19 @@
+PHP lint: 60/60 passed.
+JS syntax src/public/client/js/app.js: True
+JS syntax starter/public/client/js/app.js: True
+JS syntax starter/public/client/js/api.js: True
+JS syntax starter/public/client/js/config.js: True
+YAML parse starter/docker-compose.yml: ['db', 'redis', 'app']
+YAML parse src/docker-compose.yml: ['db', 'redis', 'app']
+src GET /client/: expected HTTP 200, actual HTTP 200, PASS
+src GET /api/bookings: expected HTTP 401, actual HTTP 401, PASS
+src POST /api/login: expected HTTP 422, actual HTTP 422, PASS
+src POST /api/login: expected HTTP 400, actual HTTP 400, PASS
+src CACHE_ENABLED=0 without phpredis: [{"answer":42},"BYPASS"]; exit 0
+src CACHE_ENABLED=1 without phpredis: [{"answer":42},"BYPASS"]; exit 0
+starter GET /client/: expected HTTP 200, actual HTTP 200, PASS
+starter GET /api/tasks: expected HTTP 401, actual HTTP 401, PASS
+starter POST /api/auth/login: expected HTTP 422, actual HTTP 422, PASS
+starter POST /api/auth/login: expected HTTP 400, actual HTTP 400, PASS
+starter CACHE_ENABLED=0 without phpredis: [{"answer":42},"BYPASS"]; exit 0
+starter CACHE_ENABLED=1 without phpredis: [{"answer":42},"BYPASS"]; exit 0

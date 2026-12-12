@@ -1,0 +1,51 @@
+ Image isit-lab10-starter-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 577B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.4-cli
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01
+#5 resolve docker.io/library/php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c     && docker-php-ext-install -j2 pdo_pgsql     && (php -m | grep -qx curl || docker-php-ext-install -j2 curl)     && (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring)     && pecl install redis-6.3.0 && docker-php-ext-enable redis     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/3] WORKDIR /work/app
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:e703bf918f4011385f6663983a2098a5652b74a1585cb5a2f9876318f59886de done
+#8 exporting config sha256:4d71668ec8fa37ec1ba7e90b50ba1e369bf909b88e1d32cc447e86cf31265c8c done
+#8 exporting attestation manifest sha256:ef158eaad7c3977888e564ede7d94777ee37f6cb18264e60011245d3253cadd4 done
+#8 exporting manifest list sha256:c60a088753c2c7d07975fbff63a5b1b5fdf26c4481af2f279f843da102da96c7 done
+#8 naming to docker.io/library/isit-lab10-starter-app:latest done
+#8 unpacking to docker.io/library/isit-lab10-starter-app:latest done
+#8 DONE 0.0s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image isit-lab10-starter-app Built 
+ Container isit-lab10-starter-redis-1 Starting 
+ Container isit-lab10-starter-db-1 Starting 
+ Container isit-lab10-starter-redis-1 Started 
+ Container isit-lab10-starter-db-1 Started 
+ Container isit-lab10-starter-app-1 Starting 
+ Container isit-lab10-starter-app-1 Started 
+ Container isit-lab10-starter-redis-1 Waiting 
+ Container isit-lab10-starter-app-1 Waiting 
+ Container isit-lab10-starter-db-1 Waiting 
+ Container isit-lab10-starter-app-1 Healthy 
+ Container isit-lab10-starter-redis-1 Healthy 
+ Container isit-lab10-starter-db-1 Healthy 

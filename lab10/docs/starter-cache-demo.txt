@@ -1,0 +1,8 @@
+--- set и get (задание 2.1)
+get до записи:    null
+get после записи: {"title":"Привет","items":[1,2,3]}
+--- remember (задание 2.2): «медленная» функция выполняется 1 секунду
+вызов 1: 1.000 с, статус MISS, значение {"answer":42}
+вызов 2: 0.000 с, статус HIT, значение {"answer":42}
+вызов 3: 0.000 с, статус HIT, значение {"answer":42}
+Проверьте в Redis: docker compose exec redis redis-cli TTL taskapp:demo:value

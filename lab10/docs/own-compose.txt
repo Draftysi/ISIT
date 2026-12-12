@@ -1,0 +1,49 @@
+ Image isit-lab10-own-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 561B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.4-cli
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01
+#5 resolve docker.io/library/php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c     && docker-php-ext-install -j2 pdo_pgsql     && (php -m | grep -qx curl || docker-php-ext-install -j2 curl)     && (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring)     && pecl install redis-6.3.0 && docker-php-ext-enable redis     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/3] WORKDIR /work/app
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:b26f27c49d687434824f6eb7701b68c7e08475336403e987a06dd0ab1bda8e24 done
+#8 exporting config sha256:7b6b49e84b51753866791bb5d6ab7126455788b6e284105b55251b89777483d7 done
+#8 exporting attestation manifest sha256:de9e8ea0430adb0659ae00aa9bfd86c7a508717c703087e77a3d209c1e43ad17 done
+#8 exporting manifest list sha256:75a8ca5f53ccaeba795dd0f8cdb55385c0089a195bea18278d0260532dc7a34f
+#8 exporting manifest list sha256:75a8ca5f53ccaeba795dd0f8cdb55385c0089a195bea18278d0260532dc7a34f done
+#8 naming to docker.io/library/isit-lab10-own-app:latest done
+#8 unpacking to docker.io/library/isit-lab10-own-app:latest done
+#8 DONE 0.1s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image isit-lab10-own-app Built 
+ Container isit-lab10-own-app-1 Running 
+ Container isit-lab10-own-db-1 Running 
+ Container isit-lab10-own-redis-1 Running 
+ Container isit-lab10-own-db-1 Waiting 
+ Container isit-lab10-own-redis-1 Waiting 
+ Container isit-lab10-own-app-1 Waiting 
+ Container isit-lab10-own-redis-1 Healthy 
+ Container isit-lab10-own-app-1 Healthy 
+ Container isit-lab10-own-db-1 Healthy 
