@@ -1,0 +1,44 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+No syntax errors detected in src/app/Controllers/AsyncApiController.php
+No syntax errors detected in src/app/Controllers/AuthController.php
+No syntax errors detected in src/app/Controllers/BookingApiController.php
+No syntax errors detected in src/app/Controllers/ReportApiController.php
+No syntax errors detected in src/app/Controllers/RoomApiController.php
+No syntax errors detected in src/app/Controllers/UserApiController.php
+No syntax errors detected in src/app/Core/Auth.php
+No syntax errors detected in src/app/Core/Cache.php
+No syntax errors detected in src/app/Core/CacheRevision.php
+No syntax errors detected in src/app/Core/Database.php
+No syntax errors detected in src/app/Core/Queue.php
+No syntax errors detected in src/app/Core/Router.php
+No syntax errors detected in src/app/Jobs/DemoJob.php
+No syntax errors detected in src/app/Jobs/Jobs.php
+No syntax errors detected in src/app/Jobs/NotificationJob.php
+No syntax errors detected in src/app/Jobs/ReportJob.php
+No syntax errors detected in src/app/Models/BookingRepository.php
+No syntax errors detected in src/app/Models/CachedBookingRepository.php
+No syntax errors detected in src/app/Models/CachedRoomRepository.php
+No syntax errors detected in src/app/Models/ReportRepository.php
+No syntax errors detected in src/app/Models/RoomRepository.php
+No syntax errors detected in src/app/Models/UserRepository.php
+No syntax errors detected in src/app/autoload.php
+No syntax errors detected in src/app/helpers.php
+No syntax errors detected in src/bin/bench-async.php
+No syntax errors detected in src/bin/bootstrap.php
+No syntax errors detected in src/bin/cache-demo.php
+No syntax errors detected in src/bin/queue-check.php
+No syntax errors detected in src/bin/queue-demo.php
+No syntax errors detected in src/bin/queue-stats.php
+No syntax errors detected in src/bin/redis-check.php
+No syntax errors detected in src/bin/reset-db.php
+No syntax errors detected in src/bin/worker.php
+No syntax errors detected in src/config/app.php
+No syntax errors detected in src/public/index.php
+No syntax errors detected in src/routes/web.php
+No syntax errors detected in src/tests/api-tests.php
+No syntax errors detected in src/tests/async-support.php
+No syntax errors detected in src/tests/cache-tests.php
+No syntax errors detected in src/tests/outage.php
+No syntax errors detected in src/tests/queue-tests.php
+Compose YAML: parsed successfully (PyYAML); expected services, database and Redis volume present.
+Docker, PostgreSQL and Redis integration not executed in this environment.

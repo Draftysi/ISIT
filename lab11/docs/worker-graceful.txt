@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 2a9f72f3339d6c6a demo attempt=1
+DONE 2a9f72f3339d6c6a 20.09 s
+Worker stopped

@@ -1,0 +1,312 @@
+Cloning into 'C:\Temp\isit-lab11-check-81f871c4bb7547ef92269b62ca868eed'...
+remote: Enumerating objects: 554, done.
+remote: Counting objects: 100% (554/554), done.
+remote: Compressing objects: 100% (461/461), done.
+remote: Total 554 (delta 118), reused 313 (delta 52), pack-reused 0 (from 0)
+Receiving objects: 100% (554/554), 6.11 MiB | 15.99 MiB/s, done.
+Resolving deltas: 100% (118/118), done.
+[+] stop 3/3
+ ✔ Container isit-lab11-own-app-1   Stopped                                                        3.2s
+ ✔ Container isit-lab11-own-redis-1 Stopped                                                        0.3s
+ ✔ Container isit-lab11-own-db-1    Stopped                                                        0.3s
+LAB11: start Docker (only the LAB11 database will be reset)
+ Image isit-lab11-clean-check-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 686B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 710B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/isit-lab11-php-base:local
+#3 DONE 10.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 73B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041
+#5 resolve docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN if ! php -m | grep -qx redis; then     apt-get update &&     apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf               dpkg-dev              file             g++             gcc             libc-dev                make            pkg-config    re2c &&     docker-php-ext-install -j2 pdo_pgsql &&     (php -m | grep -qx curl || docker-php-ext-install -j2 curl) &&     (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring) &&     pecl install redis-6.3.0 &&     docker-php-ext-enable redis &&     rm -rf /var/lib/apt/lists/*;     fi
+#6 CACHED
+
+#7 [3/4] RUN php -m | grep -qx pcntl || docker-php-ext-install -j2 pcntl
+#7 CACHED
+
+#8 [4/4] WORKDIR /work/app
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:14c6e79d9bb6c2cf674f30b78c25d93f382ca27cb497811d599baa2e44c7be54 done
+#9 exporting config sha256:3d50dd0c557b255b7ca7d236674711ee9a73cc29ca2dfbe4d743ab6335a82d9e done
+#9 exporting attestation manifest sha256:82ca2af8a09ca814c1f648018dbd8a35f0efeb5bad530056012d94ecf4a1cb07 done
+#9 exporting manifest list sha256:a151f17dc4533769e44624e4ae40dafdf59597c14e3b7e8ced7aaf2e2ae1b346 done
+#9 naming to docker.io/library/isit-lab11-clean-check-app:latest done
+#9 unpacking to docker.io/library/isit-lab11-clean-check-app:latest done
+#9 DONE 0.1s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image isit-lab11-clean-check-app Built
+ Network isit-lab11-clean-check_default Creating
+ Volume isit-lab11-clean-check_redisdata Creating
+ Volume isit-lab11-clean-check_pgdata Creating
+ Volume isit-lab11-clean-check_pgdata Created
+ Volume isit-lab11-clean-check_redisdata Created
+ Network isit-lab11-clean-check_default Created
+ Container isit-lab11-clean-check-redis-1 Creating
+ Container isit-lab11-clean-check-db-1 Creating
+ Container isit-lab11-clean-check-redis-1 Created
+ Container isit-lab11-clean-check-db-1 Created
+ Container isit-lab11-clean-check-app-1 Creating
+ Container isit-lab11-clean-check-app-1 Created
+ Container isit-lab11-clean-check-db-1 Starting
+ Container isit-lab11-clean-check-redis-1 Starting
+ Container isit-lab11-clean-check-db-1 Started
+ Container isit-lab11-clean-check-redis-1 Started
+ Container isit-lab11-clean-check-app-1 Starting
+ Container isit-lab11-clean-check-app-1 Started
+ Container isit-lab11-clean-check-redis-1 Waiting
+ Container isit-lab11-clean-check-app-1 Waiting
+ Container isit-lab11-clean-check-db-1 Waiting
+ Container isit-lab11-clean-check-app-1 Healthy
+ Container isit-lab11-clean-check-db-1 Healthy
+ Container isit-lab11-clean-check-redis-1 Healthy
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+hash
+iconv
+json
+libxml
+mbstring
+mysqlnd
+openssl
+pcntl
+pcre
+PDO
+pdo_pgsql
+pdo_sqlite
+Phar
+posix
+random
+readline
+redis
+Reflection
+session
+SimpleXML
+sodium
+SPL
+sqlite3
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zlib
+
+[Zend Modules]
+Zend OPcache
+
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 0
+Database reset successfully.
+push: {"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}
+reserve: {"queued":0,"processing":1,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+ack: {"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+Очередь работает
+API TESTS
+==============================
+
+[PASS] Access without token (HTTP 401)
+[PASS] Invalid password (HTTP 401)
+[PASS] Admin login (HTTP 200)
+[PASS] Admin role
+[PASS] User login (HTTP 200)
+[PASS] User role
+[PASS] Current user (HTTP 200)
+[PASS] Rooms list (HTTP 200)
+[PASS] Bookings list (HTTP 200)
+[PASS] Admin access to users (HTTP 200)
+[PASS] User access to users denied (HTTP 403)
+[PASS] Search by subject
+[PASS] Filter by status
+[PASS] Create booking (HTTP 201)
+[PASS] Booking owner
+[PASS] Get booking by ID (HTTP 200)
+[PASS] Overlapping booking (HTTP 422)
+[PASS] Invalid participants count (HTTP 422)
+[PASS] Admin creates booking (HTTP 201)
+[PASS] Foreign booking update denied (HTTP 403)
+[PASS] Foreign booking deletion denied (HTTP 403)
+[PASS] Cancel own booking
+[PASS] Delete own booking (HTTP 204)
+[PASS] Deleted booking not found (HTTP 404)
+[PASS] Logout (HTTP 204)
+[PASS] Revoked token rejected (HTTP 401)
+
+==============================
+Total:  26
+Passed: 26
+Failed: 0
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 5
+Database reset successfully.
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 0
+Database reset successfully.
+[PASS] Rooms list | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] Rooms TTL | expected: 1..300 seconds | actual: 300
+[PASS] Auth before cache | expected: 401 | actual: 401
+[PASS] Booking card | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] Card TTL | expected: 1..60 seconds | actual: 60
+[PASS] Paginated list | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] List count | expected: 2 rows, total 5 | actual: [2,5]
+[PASS] Filter isolation | expected: two MISS, different room IDs | actual: ["MISS","MISS",[1],[2]]
+[PASS] Search isolation | expected: two MISS, IDs 1 and 2 | actual: ["MISS","MISS",[1],[2]]
+[PASS] Offset isolation | expected: MISS, IDs 3 and 2 | actual: ["MISS",[3,2]]
+[PASS] Debug bypass | expected: 200 BYPASS, identical data | actual: [200,"BYPASS",true]
+[PASS] TTL expiry | expected: MISS after expiry | actual: MISS
+[PASS] Report | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] POST invalidates list | expected: 201, MISS, new ID first | actual: [201,"MISS",6]
+[PASS] POST invalidates report | expected: MISS, total increases by 1 | actual: ["MISS",6]
+[PASS] Fresh overlap check | expected: 422 | actual: 422
+[PASS] New booking card | expected: 200 MISS -> 200 HIT, identical data | actual: [200,"MISS",200,"HIT",true]
+[PASS] PATCH invalidates card | expected: 200, old key absent, MISS cancelled | actual: [200,0,"MISS","cancelled"]
+[PASS] PATCH invalidates list and report | expected: MISS/MISS, new status, cancelled count 1 | actual: ["MISS","MISS","cancelled",1]
+[PASS] DELETE invalidates all booking data | expected: 204, 404, report/list MISS, total restored | actual: [204,404,"MISS","MISS",5]
+[PASS] POST room invalidates directory and report | expected: 201, MISS/MISS, 6 rooms, old key absent | actual: [201,"MISS","MISS",6,0]
+[PASS] PATCH room refreshes report | expected: 200, MISS/MISS, T602 | actual: [200,"MISS","MISS",["101","204","305","402","503","T602"]]
+[PASS] DELETE room refreshes data | expected: 204, MISS/MISS, 5 rooms | actual: [204,"MISS","MISS",5]
+[PASS] Owner deletion and token revocation | expected: 204, MISS, user_id null, 401 | actual: [204,"MISS",null,401]
+[PASS] Advanced hit ratio | expected: 12 HIT/MISS responses; Redis hit delta > 0 | actual: HTTP HIT=11 MISS=1; Redis hits=11 misses=1 ratio=91.67%
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 13
+Database reset successfully.
+Total: 25
+Passed: 25
+Failed: 0
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 0
+Database reset successfully.
+[PASS] Постановка в очередь | expected: 2 задачи | actual: {"queued":2,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}
+[PASS] FIFO и BLMOVE | expected: первая задача, queued=1 processing=1 | actual: ["56cf42d71ea606fa",{"queued":1,"processing":1,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}]
+[PASS] ACK и FIFO | expected: вторая задача | actual: 87817dd1282935f4
+[PASS] Очередь после ACK | expected: queued=0 processing=0 | actual: {"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+[PASS] Смена статуса | expected: HTTP 200, X-Job-Id | actual: [200,"5e7980dd8ef695b6"]
+[PASS] Остановленный воркер | expected: queued=1, уведомлений=0 | actual: [{"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0},0]
+[PASS] Повтор того же статуса | expected: без X-Job-Id, очередь не растёт | actual: [200,null,1]
+[PASS] Правка без смены статуса | expected: без новой задачи | actual: [200,null]
+[PASS] Уведомление руководителю | expected: HTTP 200, одно уведомление с темой | actual: [200,[{"id":1,"job_id":"5e7980dd8ef695b6","message":"Бронирование №2 «Встреча отдела продаж»: статус done","created_at":"2026-12-12 22:21:05.799753+00"}]]
+[PASS] Автор не получает уведомление | expected: пустой список | actual: {"data":[]}
+[PASS] Повтор задачи уведомления | expected: одна запись | actual: 1
+[PASS] Синхронный режим | expected: HTTP 200, уведомление готово | actual: [200,"39ce72f2e1517ff6",1,2039.33]
+[PASS] Заказ CSV | expected: 202, queued, Location | actual: [202,{"id":1,"user_id":2,"status":"queued","rows_count":null,"error":null,"created_at":"2026-12-12 22:21:14.068603+00","finished_at":null},"\/api\/reports\/1"]
+[PASS] Статус до воркера | expected: queued | actual: {"id":1,"user_id":2,"status":"queued","rows_count":null,"error":null,"created_at":"2026-12-12 22:21:14.068603+00","finished_at":null}
+[PASS] Скачивание до готовности | expected: 409 | actual: 409
+[PASS] Чужой отчёт | expected: 403 | actual: 403
+[PASS] Доступ руководителя | expected: 200 | actual: 200
+[PASS] Несуществующий отчёт | expected: 404 | actual: 404
+[PASS] Готовность отчёта | expected: done, 5 строк | actual: {"id":1,"user_id":2,"status":"done","rows_count":5,"error":null,"created_at":"2026-12-12 22:21:14.068603+00","finished_at":"2026-12-12 22:21:14.17757+00"}
+[PASS] CSV UTF-8 BOM | expected: 200, BOM, кириллица | actual: [200,"efbbbf",true]
+[PASS] Идемпотентность отчёта | expected: тот же SHA-256 | actual: 63d3c26f03ebb1c88b994aee7d2d748dd9c850934ebc3dbee6a4d42ae7351780
+[PASS] Три неудачные попытки | expected: dead=1, attempts=3 | actual: [{"id":"b9222a0e36fa2356","type":"demo","payload":{"mode":"fail"},"attempts":3,"created_at":"2026-12-12T22:21:18+00:00","error":"Учебная ошибка: fail"},{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Временная ошибка | expected: flaky выполнена, 1 запись | actual: 1
+[PASS] Аварийная остановка kill -9 | expected: processing=1, результат отсутствует | actual: [{"queued":0,"processing":1,"delayed":0,"dead":1,"oldest_queued_age_seconds":null},0]
+[PASS] Восстановление после сбоя | expected: processing=0, одна запись | actual: [{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null},1]
+[PASS] Корректная остановка SIGTERM | expected: exit=0, задача завершена, processing=0 | actual: [0,1,{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Метрики очереди | expected: 200, dead=1, processing=0 | actual: [200,{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Метрики только руководителю | expected: 403 | actual: 403
+[PASS] Авторизация | expected: 401 | actual: 401
+Total: 29; Passed: 29
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 0
+Database reset successfully.
+# Сравнение синхронной и асинхронной обработки
+
+Дата: 2026-12-12T22:22:39+00:00. PHP 8.4.28. PostgreSQL 16, Redis 7, Docker. По 5 запросов на режим; уведомление имитирует задержку внешней доставки 2 с. CSV формируется по пяти исходным бронированиям. Время готовности измеряется от начала HTTP-запроса до обнаружения результата (опрос каждые 100 мс). Запросы последовательные, воркер один.
+
+| Операция | Режим | № | Ответ, мс | Готовность, мс |
+|---|---|---:|---:|---:|
+| Уведомление | sync | 1 | 2029.83 | 2040.17 |
+| Уведомление | sync | 2 | 2025.66 | 2026.32 |
+| Уведомление | sync | 3 | 2028.54 | 2029.21 |
+| Уведомление | sync | 4 | 2026.75 | 2027.4 |
+| Уведомление | sync | 5 | 2027.92 | 2028.38 |
+| Уведомление | async | 1 | 27.89 | 2136.77 |
+| Уведомление | async | 2 | 31.38 | 2039.15 |
+| Уведомление | async | 3 | 59.48 | 2067.95 |
+| Уведомление | async | 4 | 25.38 | 2033.06 |
+| Уведомление | async | 5 | 43.56 | 2051.77 |
+| CSV-отчёт | sync | 1 | 31.85 | 42.48 |
+| CSV-отчёт | sync | 2 | 20.87 | 31.68 |
+| CSV-отчёт | sync | 3 | 21.73 | 32.55 |
+| CSV-отчёт | sync | 4 | 19.11 | 29.01 |
+| CSV-отчёт | sync | 5 | 19.54 | 29.54 |
+| CSV-отчёт | async | 1 | 12.1 | 143.8 |
+| CSV-отчёт | async | 2 | 21.3 | 34.75 |
+| CSV-отчёт | async | 3 | 36.6 | 47.94 |
+| CSV-отчёт | async | 4 | 13.79 | 24.47 |
+| CSV-отчёт | async | 5 | 12.7 | 23.43 |
+
+## Средние значения
+
+| Операция | Режим | Ответ, мс | Готовность, мс |
+|---|---|---:|---:|
+| Уведомление | sync | 2027.74 | 2030.30 |
+| Уведомление | async | 37.54 | 2065.74 |
+| CSV-отчёт | sync | 22.62 | 33.05 |
+| CSV-отчёт | async | 19.30 | 54.88 |
+
+![Время ответа и готовности](../images/benchmark.svg)
+
+## Анализ
+
+Уведомление: средний HTTP-ответ sync 2027.74 мс, async 37.54 мс; отношение 54.02×. Время готовности 2030.30 и 2065.74 мс соответственно.
+
+CSV-отчёт: средний HTTP-ответ sync 22.62 мс, async 19.30 мс; отношение 1.17×. Время готовности 33.05 и 54.88 мс соответственно.
+
+Очередь отделяет ожидание результата от HTTP-ответа, но не ускоряет сам обработчик. Для небольшого CSV выигрыш может быть малым или отрицательным. Асинхронность требует воркера, опроса статуса, обработки ошибок, повторов и мониторинга.
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+Cache keys removed: 0
+Database reset successfully.
+ALL REQUESTED CHECKS FINISHED. See lab11/docs and images.
+Application: http://127.0.0.1:8013/client/

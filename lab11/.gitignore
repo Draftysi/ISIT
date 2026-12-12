@@ -1,0 +1,7 @@
+**/storage/login.log
+**/.env
+**/vendor/
+**/node_modules/
+**/*.log
+**/storage/queue.lock
+**/storage/reports/*.csv*
