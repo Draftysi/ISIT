@@ -111,7 +111,7 @@ docker compose -p isit-lab10-own exec -T redis redis-cli --scan --pattern 'rooma
 docker compose -p isit-lab10-own exec -T redis redis-cli INFO stats
 ```
 
-Для конкретного ключа из вывода SCAN: `redis-cli GET <ключ>`, `redis-cli TTL <ключ>`. При демонстрации `cache-demo.php` используется ключ `roomapp10:demo:value` с TTL 30 секунд. Ожидается PONG, сначала MISS, затем HIT. 
+Для конкретного ключа из вывода SCAN: `redis-cli GET <ключ>`, `redis-cli TTL <ключ>`. При демонстрации `cache-demo.php` используется ключ `roomapp10:demo:value` с TTL 30 секунд. Ожидается PONG, сначала MISS, затем HIT.
 
 ### Фактические результаты проверки Redis
 

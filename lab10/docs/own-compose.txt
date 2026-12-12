@@ -1,4 +1,4 @@
- Image isit-lab10-own-app Building 
+ Image isit-lab10-own-app Building
 #1 [internal] load local bake definitions
 #1 reading from stdin 561B 0.0s done
 #1 DONE 0.0s
@@ -37,13 +37,13 @@
 
 #9 resolving provenance for metadata file
 #9 DONE 0.0s
- Image isit-lab10-own-app Built 
- Container isit-lab10-own-app-1 Running 
- Container isit-lab10-own-db-1 Running 
- Container isit-lab10-own-redis-1 Running 
- Container isit-lab10-own-db-1 Waiting 
- Container isit-lab10-own-redis-1 Waiting 
- Container isit-lab10-own-app-1 Waiting 
- Container isit-lab10-own-redis-1 Healthy 
- Container isit-lab10-own-app-1 Healthy 
- Container isit-lab10-own-db-1 Healthy 
+ Image isit-lab10-own-app Built
+ Container isit-lab10-own-app-1 Running
+ Container isit-lab10-own-db-1 Running
+ Container isit-lab10-own-redis-1 Running
+ Container isit-lab10-own-db-1 Waiting
+ Container isit-lab10-own-redis-1 Waiting
+ Container isit-lab10-own-app-1 Waiting
+ Container isit-lab10-own-redis-1 Healthy
+ Container isit-lab10-own-app-1 Healthy
+ Container isit-lab10-own-db-1 Healthy
