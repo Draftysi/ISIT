@@ -1,28 +1,13 @@
-# Визуальные подтверждения для сдачи
+# Визуальные подтверждения
 
-Снимки должны быть сделаны с фактически работающего приложения/терминала. До запуска их нет. Автотесты сохраняют текстовые журналы, которые можно открыть в VS Code и сделать снимки вместе с именами файлов и командами. Не заменять результаты вымышленными скриншотами.
+Все изображения получены при фактическом запуске собственного приложения ЛР11. В README они встроены непосредственно.
 
-| Имя файла в images | Что показать |
-|---|---|
-| queue-check.png | `docs/queue-check.txt` — push, reserve, ack |
-| dispatch.png | PATCH статуса, X-Job-Id и запись очереди до воркера |
-| worker.png | `docs/worker-notification.txt` — START/DONE |
-| retries.png | `docs/worker-retries.txt` и строка теста о dead |
-| recovery.png | `docs/worker-killed.txt`, `docs/worker-recovered.txt`, строка теста processing |
-| stopped-worker.png | `docs/testing.md` — очередь ждёт, после запуска уведомление есть |
-| graceful.png | `docs/worker-graceful.txt` — завершение задачи и остановка |
-| api-tests.png | Фактический результат автотестов |
-| benchmark.png | Таблица фактических замеров |
+| Изображение | Что подтверждает | Дополнительные материалы |
+|---|---|---|
+| [queue-check.png](../images/queue-check.png) | LPUSH, BLMOVE, ACK; выполнение трёх задач | [queue-check.txt](queue-check.txt) |
+| [worker-experiments.png](../images/worker-experiments.png) | Три попытки, dead, flaky, авария, восстановление, корректная остановка | [worker-retries.txt](worker-retries.txt), [worker-killed.txt](worker-killed.txt), [worker-recovered.txt](worker-recovered.txt), [worker-graceful.txt](worker-graceful.txt) |
+| [dispatch.png](../images/dispatch.png) | HTTP 200 и X-Job-Id, ожидающая задача, START/DONE, пустая очередь | [testing.md](testing.md) |
+| [results.png](../images/results.png) | 80 из 80 тестов, средние замеры | [api-tests.txt](api-tests.txt), [cache-tests.txt](cache-tests.txt), [queue-tests.txt](queue-tests.txt), [benchmark.md](benchmark.md) |
+| [benchmark.svg](../images/benchmark.svg) | Диаграмма времени ответа и готовности | [benchmark.json](benchmark.json) |
 
-Для ручного показа постановки (после успешной проверки, воркер остановлен), из `lab11/src`:
-
-```powershell
-$env:DB_PORT='5437'; $env:REDIS_PORT='6383'
-$token = (Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8013/api/login' -ContentType 'application/json' -Body '{"email":"ivan@example.com","password":"123456"}').token
-curl.exe -si -X PATCH 'http://127.0.0.1:8013/api/bookings/2' -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data '{\"status\":\"done\"}'
-docker compose -p isit-lab11-own exec -T app php bin/queue-stats.php
-docker compose -p isit-lab11-own exec -T redis redis-cli LRANGE roomqueue11:queue:default 0 -1
-docker compose -p isit-lab11-own exec -T app php bin/worker.php --until-empty
-```
-
-При необходимости сбросить тестовые данные командой `docker compose -p isit-lab11-own exec -T app php bin/reset-db.php` (только ЛР11 и только при остановленном воркере). Скриншоты добавить в README после их получения.
+Дополнительный эксперимент Docker-воркера подтверждён [журналом перезапуска](docker-worker.txt). Он не входит в исходные 80 автоматизированных проверок.

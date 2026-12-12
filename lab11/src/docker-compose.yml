@@ -51,6 +51,32 @@ services:
       - db
       - redis
 
+  worker:
+    profiles: [background]
+    build:
+      context: .
+      args:
+        PHP_BASE: ${LAB11_PHP_BASE:-php:8.4-cli}
+    init: true
+    command: ["php", "bin/worker.php"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: room_booking_lab11
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - .:/work/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   pgdata:
   redisdata:
