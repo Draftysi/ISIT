@@ -1,0 +1,65 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+PHP lint:
+No syntax errors detected in src/app/Controllers/AsyncApiController.php
+No syntax errors detected in src/app/Controllers/AuthController.php
+No syntax errors detected in src/app/Controllers/BookingApiController.php
+No syntax errors detected in src/app/Controllers/EventApiController.php
+No syntax errors detected in src/app/Controllers/ReportApiController.php
+No syntax errors detected in src/app/Controllers/RoomApiController.php
+No syntax errors detected in src/app/Controllers/UserApiController.php
+No syntax errors detected in src/app/Core/Auth.php
+No syntax errors detected in src/app/Core/Cache.php
+No syntax errors detected in src/app/Core/CacheRevision.php
+No syntax errors detected in src/app/Core/Database.php
+No syntax errors detected in src/app/Core/Events.php
+No syntax errors detected in src/app/Core/Queue.php
+No syntax errors detected in src/app/Core/Router.php
+No syntax errors detected in src/app/Jobs/DemoJob.php
+No syntax errors detected in src/app/Jobs/Jobs.php
+No syntax errors detected in src/app/Jobs/NotificationJob.php
+No syntax errors detected in src/app/Jobs/ReportJob.php
+No syntax errors detected in src/app/Models/BookingRepository.php
+No syntax errors detected in src/app/Models/CachedBookingRepository.php
+No syntax errors detected in src/app/Models/CachedRoomRepository.php
+No syntax errors detected in src/app/Models/EventRepository.php
+No syntax errors detected in src/app/Models/ReportRepository.php
+No syntax errors detected in src/app/Models/RoomRepository.php
+No syntax errors detected in src/app/Models/UserRepository.php
+No syntax errors detected in src/app/autoload.php
+No syntax errors detected in src/app/helpers.php
+No syntax errors detected in src/bin/analytics.php
+No syntax errors detected in src/bin/bench-async.php
+No syntax errors detected in src/bin/bootstrap.php
+No syntax errors detected in src/bin/cache-demo.php
+No syntax errors detected in src/bin/events-check.php
+No syntax errors detected in src/bin/events-tail.php
+No syntax errors detected in src/bin/index-benchmark.php
+No syntax errors detected in src/bin/queue-check.php
+No syntax errors detected in src/bin/queue-demo.php
+No syntax errors detected in src/bin/queue-stats.php
+No syntax errors detected in src/bin/redis-check.php
+No syntax errors detected in src/bin/reset-db.php
+No syntax errors detected in src/bin/seed-events.php
+No syntax errors detected in src/bin/worker.php
+No syntax errors detected in src/config/app.php
+No syntax errors detected in src/public/index.php
+No syntax errors detected in src/routes/web.php
+No syntax errors detected in src/tests/api-tests.php
+No syntax errors detected in src/tests/async-support.php
+No syntax errors detected in src/tests/cache-tests.php
+No syntax errors detected in src/tests/events-outage.php
+No syntax errors detected in src/tests/events-tests.php
+No syntax errors detected in src/tests/events-unit.php
+No syntax errors detected in src/tests/outage.php
+No syntax errors detected in src/tests/queue-tests.php
+No syntax errors detected in src/tests/worker-crash.php
+
+[PASS] recursive secret filtering and preservation of safe values
+[PASS] changed fields
+[PASS] stable request id
+[PASS] parameterized combined filters and inclusive end date
+[PASS] empty filters
+Total: 5; Passed: 5
+
+Local validation only: Docker, PostgreSQL and phpredis are not installed in this runtime. Integration tests require the target environment.
+Compose YAML parsed; services db, redis, app, worker; isolated database name; worker profile. Client files match LAB11 apart from line endings/trailing whitespace.

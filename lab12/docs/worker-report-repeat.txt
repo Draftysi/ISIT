@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 4a8d5ab6bfaa57bd report attempt=1
+DONE 4a8d5ab6bfaa57bd 0.02 s
+Worker stopped

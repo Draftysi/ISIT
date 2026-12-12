@@ -1,0 +1,4 @@
+Возвращено в очередь: 1
+START 965635cace315887 demo attempt=1
+DONE 965635cace315887 20.08 s
+Worker stopped
