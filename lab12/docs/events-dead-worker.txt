@@ -1,0 +1,8 @@
+Возвращено в очередь: 0
+START 1a4aa718bc58fdf3 demo attempt=1
+RETRY 1a4aa718bc58fdf3 Учебная ошибка: fail
+START 1a4aa718bc58fdf3 demo attempt=2
+RETRY 1a4aa718bc58fdf3 Учебная ошибка: fail
+START 1a4aa718bc58fdf3 demo attempt=3
+DEAD 1a4aa718bc58fdf3 Учебная ошибка: fail
+Worker stopped
