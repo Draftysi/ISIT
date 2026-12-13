@@ -3,6 +3,7 @@ $root=$PSScriptRoot
 $path=Join-Path $root 'README.md'
 $utf8=New-Object System.Text.UTF8Encoding($false)
 $items=@(
+    @('search-console.png','Демонстрация полнотекстового поиска через консоль'),
     @('connection.png','Проверка связи с OpenSearch, mapping и русский анализатор'),
     @('indexing.png','Массовая индексация и переключение псевдонима'),
     @('search-api.png','Ответ API: морфология, оценка и подсветка'),
