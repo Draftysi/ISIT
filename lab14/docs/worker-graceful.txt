@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 9e35a6616b04c227 demo attempt=1
+DONE 9e35a6616b04c227 20.02 s
+Worker stopped

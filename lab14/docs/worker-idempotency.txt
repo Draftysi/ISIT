@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 294b33ccca439589 notification attempt=1
+DONE 294b33ccca439589 2.02 s
+Worker stopped

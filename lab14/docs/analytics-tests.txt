@@ -1,0 +1,20 @@
+[PASS] ClickHouse version | expected: 25.8.x | actual: "25.8.33.6"
+[PASS] HTTP parameters | expected: id 5 and literal string | actual: {"id":5,"q":"x' OR 1=1"}
+[PASS] SQL error | expected: non-200 with error text | actual: true
+[PASS] MergeTree key | expected: monthly partition; date/type/id | actual: "CREATE TABLE analytics.events\n(\n    `id` UInt64,\n    `occurred_at` DateTime64(3, 'UTC'),\n    `type` LowCardinality(String),\n    `category` LowCardinality(String),\n    `user_id` UInt32,\n    `user_name` String,\n    `user_role` LowCardinality(String),\n    `entity_type` LowCardinality(String),\n    `entity_id` UInt64,\n    `description` String,\n    `details` String,\n    `ip` String,\n    `request_id` String\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(occurred_at)\nORDER BY (toDate(occurred_at), type, id)\nSETTINGS index_granularity = 8192"
+[PASS] Coalescing | expected: one queued task | actual: {"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}
+[PASS] Worker stopped | expected: PG >= 3, CH = 0 | actual: [3,0,0]
+Возвращено в очередь: 0
+START 60edee01ffa3ae2e events_export attempt=1
+Exported: 3
+DONE 60edee01ffa3ae2e 0.04 s
+Worker stopped
+[PASS] Worker export | expected: PG = CH = unique | actual: [3,3,3]
+[PASS] Repeat export | expected: 0 new; counts unchanged | actual: [0,[3,3,3]]
+[PASS] Redis lock | expected: concurrent export rejected | actual: true
+[PASS] Watermark limitation | expected: late smaller ID missed | actual: [4,5,0,0]
+[PASS] Transactional outbox | expected: late ID recovered once; counts equal | actual: [1,1,[5,5,5]]
+[PASS] Outbox retry | expected: already inserted ID not duplicated | actual: [1,[5,5,5]]
+[PASS] Materialized view | expected: same day/type counts | actual: [[{"day":"2026-12-13","type":"logout","total":1},{"day":"2026-12-13","type":"login","total":4}],[{"day":"2026-12-13","type":"logout","total":1},{"day":"2026-12-13","type":"login","total":4}]]
+[PASS] TTL schema | expected: 90-day expiry configured | actual: "CREATE TABLE analytics.events_probe\n(\n    `id` UInt64,\n    `occurred_at` DateTime64(3, 'UTC')\n)\nENGINE = MergeTree\nORDER BY id\nTTL toDateTime(occurred_at) + toIntervalDay(90)\nSETTINGS index_granularity = 8192"
+Total: 14; Passed: 14

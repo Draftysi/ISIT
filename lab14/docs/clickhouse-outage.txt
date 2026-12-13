@@ -1,0 +1,8 @@
+[PASS] ClickHouse unavailable: 503, 1007.889 ms
+[PASS] Application works: HTTP 200; PG events 5 -> 6
+Возвращено в очередь: 0
+START 58a33f95dcb84aa4 events_export attempt=1
+Выгрузка отложена: ClickHouse недоступен
+DONE 58a33f95dcb84aa4 1.02 s
+Worker stopped
+[PASS] Export deferred; queue empty, dead=0; PG kept the event

@@ -1,0 +1,1 @@
+ClickHouse inserted: 5000000; time: 0.885 s; anchor UTC: 2026-12-13 00:00:00

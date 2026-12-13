@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START ac6196b249c3e01e notification attempt=1
+DONE ac6196b249c3e01e 2.03 s
+Worker stopped
