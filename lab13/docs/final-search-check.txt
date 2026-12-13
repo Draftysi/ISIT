@@ -1,0 +1,48 @@
+OpenSearch version: 2.17.1; cluster: green
+Alias: bookings13 -> bookings13_v20261212235511_896c81; documents: 5
+Mapping: {
+    "bookings13_v20261212235511_896c81": {
+        "mappings": {
+            "dynamic": "strict",
+            "properties": {
+                "description": {
+                    "type": "text",
+                    "analyzer": "russian"
+                },
+                "ends_at": {
+                    "type": "date"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "participants": {
+                    "type": "integer"
+                },
+                "room_id": {
+                    "type": "integer"
+                },
+                "room_title": {
+                    "type": "text",
+                    "analyzer": "russian"
+                },
+                "starts_at": {
+                    "type": "date"
+                },
+                "status": {
+                    "type": "keyword"
+                },
+                "title": {
+                    "type": "text",
+                    "fields": {
+                        "syn": {
+                            "type": "text",
+                            "analyzer": "room_syn"
+                        }
+                    },
+                    "analyzer": "russian"
+                }
+            }
+        }
+    }
+}
+Analyzer: ["договор","договор","договор"]

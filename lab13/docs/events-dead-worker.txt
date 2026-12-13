@@ -1,0 +1,8 @@
+Возвращено в очередь: 0
+START 31fe38a1dd3d9278 demo attempt=1
+RETRY 31fe38a1dd3d9278 Учебная ошибка: fail
+START 31fe38a1dd3d9278 demo attempt=2
+RETRY 31fe38a1dd3d9278 Учебная ошибка: fail
+START 31fe38a1dd3d9278 demo attempt=3
+DEAD 31fe38a1dd3d9278 Учебная ошибка: fail
+Worker stopped

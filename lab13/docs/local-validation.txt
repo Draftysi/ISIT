@@ -1,0 +1,79 @@
+No syntax errors detected in ./app/Jobs/NotificationJob.php
+No syntax errors detected in ./app/Jobs/DemoJob.php
+No syntax errors detected in ./app/Jobs/Jobs.php
+No syntax errors detected in ./app/Jobs/SearchIndexJob.php
+No syntax errors detected in ./app/Jobs/ReportJob.php
+No syntax errors detected in ./app/Models/CachedBookingRepository.php
+No syntax errors detected in ./app/Models/ReportRepository.php
+No syntax errors detected in ./app/Models/CachedRoomRepository.php
+No syntax errors detected in ./app/Models/UserRepository.php
+No syntax errors detected in ./app/Models/BookingRepository.php
+No syntax errors detected in ./app/Models/RoomRepository.php
+No syntax errors detected in ./app/Models/EventRepository.php
+No syntax errors detected in ./app/Core/Cache.php
+No syntax errors detected in ./app/Core/Events.php
+No syntax errors detected in ./app/Core/Search.php
+No syntax errors detected in ./app/Core/Router.php
+No syntax errors detected in ./app/Core/Queue.php
+No syntax errors detected in ./app/Core/CacheRevision.php
+No syntax errors detected in ./app/Core/Database.php
+No syntax errors detected in ./app/Core/Auth.php
+No syntax errors detected in ./app/autoload.php
+No syntax errors detected in ./app/Controllers/ReportApiController.php
+No syntax errors detected in ./app/Controllers/EventApiController.php
+No syntax errors detected in ./app/Controllers/AsyncApiController.php
+No syntax errors detected in ./app/Controllers/BookingApiController.php
+No syntax errors detected in ./app/Controllers/SearchApiController.php
+No syntax errors detected in ./app/Controllers/RoomApiController.php
+No syntax errors detected in ./app/Controllers/UserApiController.php
+No syntax errors detected in ./app/Controllers/AuthController.php
+No syntax errors detected in ./app/helpers.php
+No syntax errors detected in ./public/index.php
+No syntax errors detected in ./bin/cache-demo.php
+No syntax errors detected in ./bin/worker.php
+No syntax errors detected in ./bin/queue-stats.php
+No syntax errors detected in ./bin/queue-demo.php
+No syntax errors detected in ./bin/search-check.php
+No syntax errors detected in ./bin/events-tail.php
+No syntax errors detected in ./bin/search-analytics.php
+No syntax errors detected in ./bin/search-chart.php
+No syntax errors detected in ./bin/search-demo.php
+No syntax errors detected in ./bin/redis-check.php
+No syntax errors detected in ./bin/index-benchmark.php
+No syntax errors detected in ./bin/events-check.php
+No syntax errors detected in ./bin/load-searchdata.php
+No syntax errors detected in ./bin/queue-check.php
+No syntax errors detected in ./bin/bench-async.php
+No syntax errors detected in ./bin/reindex.php
+No syntax errors detected in ./bin/bootstrap.php
+No syntax errors detected in ./bin/reset-db.php
+No syntax errors detected in ./bin/analytics.php
+No syntax errors detected in ./bin/seed-events.php
+No syntax errors detected in ./bin/search-compare.php
+No syntax errors detected in ./routes/web.php
+No syntax errors detected in ./config/app.php
+No syntax errors detected in ./tests/search-outage.php
+No syntax errors detected in ./tests/search-unit.php
+No syntax errors detected in ./tests/events-tests.php
+No syntax errors detected in ./tests/events-unit.php
+No syntax errors detected in ./tests/search-tests.php
+No syntax errors detected in ./tests/worker-crash.php
+No syntax errors detected in ./tests/search-recovery.php
+No syntax errors detected in ./tests/async-support.php
+No syntax errors detected in ./tests/events-outage.php
+No syntax errors detected in ./tests/search-connection-fail.php
+No syntax errors detected in ./tests/outage.php
+No syntax errors detected in ./tests/queue-tests.php
+No syntax errors detected in ./tests/cache-tests.php
+No syntax errors detected in ./tests/api-tests.php
+[PASS] single shard, zero replicas
+[PASS] text versus keyword and integer
+[PASS] multi_match weighted fields and fuzziness
+[PASS] term filters and paging
+[PASS] safe highlighting
+[PASS] prefix suggestion and facets
+[PASS] custom synonym filter
+Total: 7; Passed: 7
+Both JavaScript files: syntax OK
+Docker Compose YAML syntax: OK (6 services)
+Docker/PostgreSQL/OpenSearch integration: not run in preparation environment.

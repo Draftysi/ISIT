@@ -1,0 +1,7 @@
+{
+    "type": "login",
+    "category": "auth",
+    "details": "{\"email\": \"check@example.com\", \"nested\": {\"ok\": true}}",
+    "request_id": "93d31d9feeb01b23"
+}
+Журнал работает

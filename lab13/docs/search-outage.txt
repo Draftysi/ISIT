@@ -1,0 +1,2 @@
+[PASS] Real OpenSearch outage: HTTP 200, X-Search-Engine: postgres, total=1, took_ms=1006.427, HTTP wall time_ms=1029.688, limit_ms=2500
+[PASS] PostgreSQL write while OpenSearch offline: HTTP 200, search job queued

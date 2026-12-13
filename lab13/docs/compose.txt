@@ -1,0 +1,68 @@
+ Image isit-lab13-own-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 634B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/isit-lab11-php-base:local
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041
+#5 resolve docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN if ! php -m | grep -qx redis; then     apt-get update &&     apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c &&     docker-php-ext-install -j2 pdo_pgsql &&     (php -m | grep -qx curl || docker-php-ext-install -j2 curl) &&     (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring) &&     pecl install redis-6.3.0 &&     docker-php-ext-enable redis &&     rm -rf /var/lib/apt/lists/*;     fi
+#6 CACHED
+
+#7 [3/4] RUN php -m | grep -qx pcntl || docker-php-ext-install -j2 pcntl
+#7 CACHED
+
+#8 [4/4] WORKDIR /work/app
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:38839a1c39dd1a1eed4ea958ff751a0c560bf6ab80d1dcd5af6881dda794c37b done
+#9 exporting config sha256:5be8d878082ca5e7c0bb45e0ac9a9d410d219d9f0e9bfa2a7307aa7671e47f0c done
+#9 exporting attestation manifest sha256:38fbdccd22d35a2188316a8800039c674c090830b81fef2cf5982dfa2cb83334 done
+#9 exporting manifest list sha256:fef619c99281e724b9f92f7bf94c0a45ecd9bf8060e55b9cc70973c6b9b5f6c5 done
+#9 naming to docker.io/library/isit-lab13-own-app:latest done
+#9 unpacking to docker.io/library/isit-lab13-own-app:latest done
+#9 DONE 0.1s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image isit-lab13-own-app Built
+ Network isit-lab13-own_default Creating
+ Network isit-lab13-own_default Created
+ Container isit-lab13-own-db-1 Creating
+ Container isit-lab13-own-redis-1 Creating
+ Container isit-lab13-own-opensearch-1 Creating
+ Container isit-lab13-own-opensearch-1 Created
+ Container isit-lab13-own-redis-1 Created
+ Container isit-lab13-own-db-1 Created
+ Container isit-lab13-own-app-1 Creating
+ Container isit-lab13-own-app-1 Created
+ Container isit-lab13-own-db-1 Starting
+ Container isit-lab13-own-opensearch-1 Starting
+ Container isit-lab13-own-redis-1 Starting
+ Container isit-lab13-own-db-1 Started
+ Container isit-lab13-own-opensearch-1 Started
+ Container isit-lab13-own-redis-1 Started
+ Container isit-lab13-own-app-1 Starting
+ Container isit-lab13-own-app-1 Started
+ Container isit-lab13-own-redis-1 Waiting
+ Container isit-lab13-own-opensearch-1 Waiting
+ Container isit-lab13-own-app-1 Waiting
+ Container isit-lab13-own-db-1 Waiting
+ Container isit-lab13-own-app-1 Healthy
+ Container isit-lab13-own-db-1 Healthy
+ Container isit-lab13-own-redis-1 Healthy
+ Container isit-lab13-own-opensearch-1 Healthy
