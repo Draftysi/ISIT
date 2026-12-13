@@ -1,0 +1,5 @@
+UTC: 2026-12-12T23:52:03.7476281Z
+Project: isit-lab13-own
+PHP base: isit-lab11-php-base:local
+Ports: 8017/5441/6387/9203
+Network: 10.213.13.0/24

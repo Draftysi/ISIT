@@ -1,0 +1,1 @@
+[PASS] Invalid OpenSearch port: controlled exception 503

@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 24c1ccbf6e8506c9 search_index attempt=1
+DONE 24c1ccbf6e8506c9 0.34 s
+Worker stopped
