@@ -1,0 +1,5 @@
+src/storage/
+*.err
+.env
+*.zip
+node_modules/

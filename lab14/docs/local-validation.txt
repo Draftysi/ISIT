@@ -1,0 +1,6 @@
+Source: uploaded archive, lab13 HEAD 9c3b61c6be94805bd4d05585311c9300e5b4e3e1.
+PHP syntax: 88 files checked, no syntax errors.
+Compose, Grafana provisioning YAML and dashboard JSON parsed successfully.
+Dashboard: 7 panels, all with time macro; four required visualization types present.
+SQL copies under lab14/sql match src/sql.
+Docker engine, ClickHouse, PostgreSQL, Redis and Grafana are not available in the authoring sandbox. Live tests and measurements have not been run here. Run verify.ps1 locally; generated evidence will record actual outcomes.

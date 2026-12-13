@@ -1,0 +1,8 @@
+[PASS] query 0; PG rows=1; CH rows=1
+[PASS] query 1; PG rows=14; CH rows=14
+[PASS] query 2; PG rows=14; CH rows=14
+[PASS] query 3; PG rows=5; CH rows=5
+[PASS] query 4; PG rows=4; CH rows=4
+[PASS] query 5; PG rows=24; CH rows=24
+[PASS] query 6; PG rows=2; CH rows=2
+Total: 7; Passed: 7

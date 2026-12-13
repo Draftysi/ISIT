@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 138097942e108780 report attempt=1
+DONE 138097942e108780 0.04 s
+Worker stopped

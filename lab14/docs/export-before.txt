@@ -1,0 +1,12 @@
+{
+    "postgres": {
+        "total": 22000,
+        "last": 22000
+    },
+    "clickhouse": {
+        "total": 0,
+        "last": 0,
+        "unique_ids": 0
+    },
+    "outbox_pending": 22000
+}

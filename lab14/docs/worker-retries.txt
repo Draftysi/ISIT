@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START a5a21a8f898631a3 demo attempt=1
+RETRY a5a21a8f898631a3 Учебная ошибка: fail
+START 660a12d971ed71ce demo attempt=1
+RETRY 660a12d971ed71ce Учебная ошибка: flaky
+START a5a21a8f898631a3 demo attempt=2
+RETRY a5a21a8f898631a3 Учебная ошибка: fail
+START 660a12d971ed71ce demo attempt=2
+RETRY 660a12d971ed71ce Учебная ошибка: flaky
+START a5a21a8f898631a3 demo attempt=3
+DEAD a5a21a8f898631a3 Учебная ошибка: fail
+START 660a12d971ed71ce demo attempt=3
+DONE 660a12d971ed71ce 1.00 s
+Worker stopped

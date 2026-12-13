@@ -1,0 +1,6 @@
+UTC: 2026-12-13T08:19:32.7008699Z
+Project: isit-lab14-own
+PHP base: isit-lab11-php-base:local
+Ports: 8019/5443/6389/8125/3002/9205
+Network: 10.214.14.0/24
+Search enabled: False

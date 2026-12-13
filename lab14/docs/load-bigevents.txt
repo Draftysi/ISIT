@@ -1,0 +1,1 @@
+PostgreSQL inserted: 5000000; time incl. indexes: 12.094 s; anchor UTC: 2026-12-13 00:00:00
