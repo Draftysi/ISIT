@@ -1,0 +1,8 @@
+[OK] 01_schema.sql
+[OK] 02_seed.sql
+[OK] 07_auth.sql
+[OK] 08_cache.sql
+[OK] 09_queue.sql
+[OK] 10_events.sql
+Cache keys removed: 0
+Database reset successfully.

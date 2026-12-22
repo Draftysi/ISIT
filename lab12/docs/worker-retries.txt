@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START 33e0da6280d0b4b5 demo attempt=1
+RETRY 33e0da6280d0b4b5 Учебная ошибка: fail
+START 092d8a4abf9bdaf0 demo attempt=1
+RETRY 092d8a4abf9bdaf0 Учебная ошибка: flaky
+START 33e0da6280d0b4b5 demo attempt=2
+RETRY 33e0da6280d0b4b5 Учебная ошибка: fail
+START 092d8a4abf9bdaf0 demo attempt=2
+RETRY 092d8a4abf9bdaf0 Учебная ошибка: flaky
+START 33e0da6280d0b4b5 demo attempt=3
+DEAD 33e0da6280d0b4b5 Учебная ошибка: fail
+START 092d8a4abf9bdaf0 demo attempt=3
+DONE 092d8a4abf9bdaf0 1.00 s
+Worker stopped

@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 789dd35f50b7265a report attempt=1
+DONE 789dd35f50b7265a 0.03 s
+Worker stopped

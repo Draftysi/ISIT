@@ -1,0 +1,30 @@
+[PASS] Постановка в очередь | expected: 2 задачи | actual: {"queued":2,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}
+[PASS] FIFO и BLMOVE | expected: первая задача, queued=1 processing=1 | actual: ["c33bf0cdbf01268a",{"queued":1,"processing":1,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}]
+[PASS] ACK и FIFO | expected: вторая задача | actual: 4f5251110c28a97d
+[PASS] Очередь после ACK | expected: queued=0 processing=0 | actual: {"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+[PASS] Смена статуса | expected: HTTP 200, X-Job-Id | actual: [200,"7ab4b9d8704d0995"]
+[PASS] Остановленный воркер | expected: queued=1, уведомлений=0 | actual: [{"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0},0]
+[PASS] Повтор того же статуса | expected: без X-Job-Id, очередь не растёт | actual: [200,null,1]
+[PASS] Правка без смены статуса | expected: без новой задачи | actual: [200,null]
+[PASS] Уведомление руководителю | expected: HTTP 200, одно уведомление с темой | actual: [200,[{"id":1,"job_id":"7ab4b9d8704d0995","message":"Бронирование №2 «Встреча отдела продаж»: статус done","created_at":"2026-12-12 22:56:11.174257+00"}]]
+[PASS] Автор не получает уведомление | expected: пустой список | actual: {"data":[]}
+[PASS] Повтор задачи уведомления | expected: одна запись | actual: 1
+[PASS] Синхронный режим | expected: HTTP 200, уведомление готово | actual: [200,"90bb845440adf7a5",1,2062.76]
+[PASS] Заказ CSV | expected: 202, queued, Location | actual: [202,{"id":1,"user_id":2,"status":"queued","rows_count":null,"error":null,"created_at":"2026-12-12 22:56:19.56379+00","finished_at":null},"\/api\/reports\/1"]
+[PASS] Статус до воркера | expected: queued | actual: {"id":1,"user_id":2,"status":"queued","rows_count":null,"error":null,"created_at":"2026-12-12 22:56:19.56379+00","finished_at":null}
+[PASS] Скачивание до готовности | expected: 409 | actual: 409
+[PASS] Чужой отчёт | expected: 403 | actual: 403
+[PASS] Доступ руководителя | expected: 200 | actual: 200
+[PASS] Несуществующий отчёт | expected: 404 | actual: 404
+[PASS] Готовность отчёта | expected: done, 5 строк | actual: {"id":1,"user_id":2,"status":"done","rows_count":5,"error":null,"created_at":"2026-12-12 22:56:19.56379+00","finished_at":"2026-12-12 22:56:19.694961+00"}
+[PASS] CSV UTF-8 BOM | expected: 200, BOM, кириллица | actual: [200,"efbbbf",true]
+[PASS] Идемпотентность отчёта | expected: тот же SHA-256 | actual: 63d3c26f03ebb1c88b994aee7d2d748dd9c850934ebc3dbee6a4d42ae7351780
+[PASS] Три неудачные попытки | expected: dead=1, attempts=3 | actual: [{"id":"33e0da6280d0b4b5","type":"demo","payload":{"mode":"fail"},"attempts":3,"created_at":"2026-12-12T22:56:24+00:00","error":"Учебная ошибка: fail"},{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Временная ошибка | expected: flaky выполнена, 1 запись | actual: 1
+[PASS] Аварийная остановка kill -9 | expected: processing=1, результат отсутствует | actual: [{"queued":0,"processing":1,"delayed":0,"dead":1,"oldest_queued_age_seconds":null},0]
+[PASS] Восстановление после сбоя | expected: processing=0, одна запись | actual: [{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null},1]
+[PASS] Корректная остановка SIGTERM | expected: exit=0, задача завершена, processing=0 | actual: [0,1,{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Метрики очереди | expected: 200, dead=1, processing=0 | actual: [200,{"queued":0,"processing":0,"delayed":0,"dead":1,"oldest_queued_age_seconds":null}]
+[PASS] Метрики только руководителю | expected: 403 | actual: 403
+[PASS] Авторизация | expected: 401 | actual: 401
+Total: 29; Passed: 29

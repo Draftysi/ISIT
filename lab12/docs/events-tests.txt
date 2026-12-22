@@ -1,0 +1,57 @@
+[PASS] Вход администратора | expected: HTTP 200, login, user=1, request ID matches | actual: [200,"7968b991a7c26484",[{"id":2,"type":"login","category":"auth","user_id":1,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"admin","email":"anna@example.com"},"request_id":"7968b991a7c26484"}]]
+[PASS] Вход пользователя | expected: HTTP 200, login, user=2, request ID matches | actual: [200,"9de1d7490f60acb1",[{"id":3,"type":"login","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"user","email":"ivan@example.com"},"request_id":"9de1d7490f60acb1"}]]
+[PASS] Неверный пароль | expected: HTTP 401, login_failed, user=2, request ID matches | actual: [401,"306364f6b8ae2399",[{"id":4,"type":"login_failed","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Неудачный вход","details":{"email":"ivan@example.com","reason":"wrong_password"},"request_id":"306364f6b8ae2399"}]]
+[PASS] Причина ошибки | expected: wrong_password | actual: wrong_password
+[PASS] Неизвестный адрес | expected: HTTP 401, login_failed, user=null, request ID matches | actual: [401,"7a960f155120b700",[{"id":5,"type":"login_failed","category":"auth","user_id":null,"entity_type":null,"entity_id":null,"description":"Неудачный вход","details":{"email":"unknown@example.com","reason":"unknown_email"},"request_id":"7a960f155120b700"}]]
+[PASS] Причина неизвестного входа | expected: unknown_email | actual: unknown_email
+[PASS] Некорректный ввод | expected: HTTP 422, login_failed, user=null, request ID matches | actual: [422,"57511cfae259f0f0",[{"id":6,"type":"login_failed","category":"auth","user_id":null,"entity_type":null,"entity_id":null,"description":"Некорректные данные входа","details":{"email":"ivan@example.com","reason":"invalid_input"},"request_id":"57511cfae259f0f0"}]]
+[PASS] Создание бронирования | expected: HTTP 201, booking_created, user=2, request ID matches | actual: [201,"a9a130dd0f4f76da",[{"id":7,"type":"booking_created","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Создано бронирование №6","details":{"room_id":1,"subject":"Тест журнала"},"request_id":"a9a130dd0f4f76da"}]]
+[PASS] Изменение бронирования | expected: HTTP 200, booking_updated, user=2, request ID matches | actual: [200,"9fdf058559d08091",[{"id":8,"type":"booking_updated","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Изменено бронирование №6","details":{"status":["active","done"],"changed":["status"],"room_id":1,"subject":"Тест журнала"},"request_id":"9fdf058559d08091"}]]
+[PASS] Изменённые поля | expected: status; active -> done | actual: {"status":["active","done"],"changed":["status"],"room_id":1,"subject":"Тест журнала"}
+[PASS] Событие воркера и связь с запросом | expected: job_completed, user=2, same request_id | actual: [{"id":9,"type":"job_completed","category":"system","user_id":2,"entity_type":null,"entity_id":null,"description":"Обработчик задачи завершён","details":{"job_id":"49b392063c8c4741","attempt":1,"job_type":"notification"},"request_id":"9fdf058559d08091"}]
+[PASS] Удаление бронирования | expected: HTTP 204, booking_deleted, user=2, request ID matches | actual: [204,"9a213f2239e79c47",[{"id":10,"type":"booking_deleted","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Удалено бронирование №6","details":{"room_id":1,"subject":"Тест журнала"},"request_id":"9a213f2239e79c47"}]]
+[PASS] Нет события после 404 | expected: 404, 0 events | actual: [404,0]
+[PASS] Нет события после 422 | expected: 422, 0 events | actual: [422,0]
+[PASS] Нет события после 403 | expected: 403, 0 events | actual: [403,0]
+[PASS] Создание комнаты | expected: HTTP 201, room_created, user=1, request ID matches | actual: [201,"79659836801dfb4a",[{"id":11,"type":"room_created","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Создана переговорная №6","details":{"room_number":"EV120"},"request_id":"79659836801dfb4a"}]]
+[PASS] Изменение комнаты | expected: HTTP 200, room_updated, user=1, request ID matches | actual: [200,"4a9c7b4c2386d8ad",[{"id":12,"type":"room_updated","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Изменена переговорная №6","details":{"changed":["capacity"],"room_number":"EV120"},"request_id":"4a9c7b4c2386d8ad"}]]
+[PASS] Изменение вместимости | expected: changed contains capacity | actual: {"changed":["capacity"],"room_number":"EV120"}
+[PASS] Удаление комнаты | expected: HTTP 204, room_deleted, user=1, request ID matches | actual: [204,"5cb95fce0e4b2a1a",[{"id":13,"type":"room_deleted","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Удалена переговорная №6","details":{"room_number":"EV120"},"request_id":"5cb95fce0e4b2a1a"}]]
+[PASS] Создание пользователя | expected: HTTP 201, user_created, user=1, request ID matches | actual: [201,"b1ef4f77e741ea6d",[{"id":14,"type":"user_created","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Создан пользователь №6","details":{"role":"user"},"request_id":"b1ef4f77e741ea6d"}]]
+[PASS] Изменение пользователя | expected: HTTP 200, user_updated, user=1, request ID matches | actual: [200,"99515538637e3c20",[{"id":16,"type":"user_updated","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Изменён пользователь №6","details":{"changed":["name"]},"request_id":"99515538637e3c20"}]]
+[PASS] Удаление пользователя | expected: HTTP 204, user_deleted, user=1, request ID matches | actual: [204,"e3cbbcf469de25d0",[{"id":17,"type":"user_deleted","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Удалён пользователь №6","details":[],"request_id":"e3cbbcf469de25d0"}]]
+[PASS] История удалённого участника | expected: 1 login, original user_id, user_name=null | actual: [{"id":15,"occurred_at":"2026-12-12 22:57:27.674546+00","type":"login","category":"auth","user_id":6,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"user","email":"events-user@example.com"},"ip":"127.0.0.1","request_id":"6e31cb9cb53602c7","user_name":null}]
+[PASS] Ошибка сервера | expected: HTTP 500, server_error, user=1, request ID matches | actual: [500,"c4a557975ab871aa",[{"id":18,"type":"server_error","category":"system","user_id":1,"entity_type":null,"entity_id":null,"description":"Ошибка сервера HTTP 500","details":{"file":"EventApiController.php","line":37,"path":"\/api\/debug\/error","class":"RuntimeException","method":"GET","status":500},"request_id":"c4a557975ab871aa"}]]
+[PASS] Контекст исключения | expected: class, file, line, method, path, status | actual: {"file":"EventApiController.php","line":37,"path":"\/api\/debug\/error","class":"RuntimeException","method":"GET","status":500}
+[PASS] Заказ CSV | expected: HTTP 202, report_requested, user=2, request ID matches | actual: [202,"7601f721aa154290",[{"id":19,"type":"report_requested","category":"data","user_id":2,"entity_type":"report","entity_id":1,"description":"Заказан CSV-отчёт","details":{"job_id":"789dd35f50b7265a"},"request_id":"7601f721aa154290"}]]
+[PASS] Отчёт ещё не готов | expected: 409, 0 events | actual: [409,0]
+[PASS] Событие построения CSV | expected: report_requested and job_completed | actual: ["report_requested","job_completed"]
+[PASS] Скачивание CSV | expected: HTTP 200, report_downloaded, user=2, request ID matches | actual: [200,"8db6384c8d5b9f70",[{"id":21,"type":"report_downloaded","category":"data","user_id":2,"entity_type":"report","entity_id":1,"description":"Скачан CSV-отчёт","details":{"rows_count":5},"request_id":"8db6384c8d5b9f70"}]]
+[PASS] Событие dead letter | expected: job_dead, attempts=3, user_id=null | actual: [{"id":22,"type":"job_dead","category":"system","user_id":null,"entity_type":null,"entity_id":null,"description":"Задача перемещена в dead","details":{"job_id":"1a4aa718bc58fdf3","attempts":3,"job_type":"demo"},"request_id":"1a4aa718bc58fdf3"}]
+[PASS] Доступ обычного пользователя | expected: 403 | actual: 403
+[PASS] Доступ без токена | expected: 401 | actual: 401
+[PASS] Поиск по X-Request-Id | expected: 200, 1 row, server_error | actual: [200,1,[{"id":18,"occurred_at":"2026-12-12 22:57:27.780326+00","type":"server_error","category":"system","user_id":1,"entity_type":null,"entity_id":null,"description":"Ошибка сервера HTTP 500","details":{"file":"EventApiController.php","line":37,"path":"\/api\/debug\/error","class":"RuntimeException","method":"GET","status":500},"ip":"127.0.0.1","request_id":"c4a557975ab871aa","user_name":"Анна Иванова"}]]
+[PASS] Комбинация фильтров и имя | expected: 200, 1 login user=2, total=1 | actual: [200,1,[{"id":3,"occurred_at":"2026-12-12 22:57:22.762832+00","type":"login","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"user","email":"ivan@example.com"},"ip":"127.0.0.1","request_id":"9de1d7490f60acb1","user_name":"Иван Петров"}]]
+[PASS] Пагинация | expected: total stable, 4 distinct IDs | actual: [11,11,[7,8,10,11]]
+[PASS] Сортировка | expected: first ID < last ID | actual: [1,22]
+[PASS] Валидация type=login%27%20OR%201%3D1%20-- | expected: 422 | actual: 422
+[PASS] Валидация user_id=abc | expected: 422 | actual: 422
+[PASS] Валидация from=2026-02-30 | expected: 422 | actual: 422
+[PASS] Валидация from=2026-12-02&to=2026-12-01 | expected: 422 | actual: 422
+[PASS] Валидация sort=id | expected: 422 | actual: 422
+[PASS] Валидация limit=0 | expected: 422 | actual: 422
+[PASS] Валидация offset=-1 | expected: 422 | actual: 422
+[PASS] Валидация type[]=login | expected: 422 | actual: 422
+[PASS] Валидация category=other | expected: 422 | actual: 422
+[PASS] Валидация request_id=x | expected: 422 | actual: 422
+[PASS] Пустой период | expected: 200, total=0, [] | actual: [200,0,{"data":[]}]
+[PASS] Рекурсивное удаление секретов | expected: nested.ok=1, more.safe=2; only safe keys | actual: {"nested":{"ok":1,"more":[{"safe":2}]}}
+[PASS] Пароль не записан | expected: 0 | actual: 0
+[PASS] Выход пользователя | expected: HTTP 204, logout, user=2, request ID matches | actual: [204,"1570d33e867947e8",[{"id":24,"type":"logout","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Выход из системы","details":[],"request_id":"1570d33e867947e8"}]]
+[PASS] Токен после выхода | expected: 401 | actual: 401
+Журнал событий: не удалось записать событие (InvalidArgumentException)
+[PASS] Проверка типа события | expected: count unchanged | actual: [24,24]
+[PASS] Append-only UPDATE | expected: operation rejected | actual: true
+[PASS] Append-only DELETE | expected: operation rejected | actual: true
+[PASS] Отказ журнала не ломает вход | expected: 200 | actual: 200
+Total: 55; Passed: 55
