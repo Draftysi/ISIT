@@ -1,0 +1,54 @@
+ Image isit-lab14-own-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 634B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/isit-lab11-php-base:local
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041
+#5 resolve docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN if ! php -m | grep -qx redis; then     apt-get update &&     apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c &&     docker-php-ext-install -j2 pdo_pgsql &&     (php -m | grep -qx curl || docker-php-ext-install -j2 curl) &&     (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring) &&     pecl install redis-6.3.0 &&     docker-php-ext-enable redis &&     rm -rf /var/lib/apt/lists/*;     fi
+#6 CACHED
+
+#7 [3/4] RUN php -m | grep -qx pcntl || docker-php-ext-install -j2 pcntl
+#7 CACHED
+
+#8 [4/4] WORKDIR /work/app
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:c8b0ff0d6c5fb05e8dd5940dfd51eac492fdc489f502f656f6b661a8bf03fa55 done
+#9 exporting config sha256:8e065732bb8e473d2d00b3a57e129a7952d5ced22366c3c7ad8ab0380b6fba8d done
+#9 exporting attestation manifest sha256:12b44906307c9835beeba0d97146af3678e754b0c6495b46eff7d9df88c5c205 done
+#9 exporting manifest list sha256:8456d57547bb46332ae2a1fbc7fa1d06d75a03f4fd130414cb4588db741047e4 done
+#9 naming to docker.io/library/isit-lab14-own-app:latest done
+#9 unpacking to docker.io/library/isit-lab14-own-app:latest done
+#9 DONE 0.1s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image isit-lab14-own-app Built
+ Container isit-lab14-own-clickhouse-1 Running
+ Container isit-lab14-own-app-1 Running
+ Container isit-lab14-own-redis-1 Running
+ Container isit-lab14-own-db-1 Running
+ Container isit-lab14-own-redis-1 Waiting
+ Container isit-lab14-own-db-1 Waiting
+ Container isit-lab14-own-clickhouse-1 Waiting
+ Container isit-lab14-own-app-1 Waiting
+ Container isit-lab14-own-db-1 Healthy
+ Container isit-lab14-own-clickhouse-1 Healthy
+ Container isit-lab14-own-app-1 Healthy
+ Container isit-lab14-own-redis-1 Healthy

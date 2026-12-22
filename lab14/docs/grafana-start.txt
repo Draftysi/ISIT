@@ -1,0 +1,4 @@
+ Container isit-lab14-own-grafana-1 Running
+ Container isit-lab14-own-clickhouse-1 Running
+ Container isit-lab14-own-clickhouse-1 Waiting
+ Container isit-lab14-own-clickhouse-1 Healthy

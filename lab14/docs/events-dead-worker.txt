@@ -1,0 +1,8 @@
+Возвращено в очередь: 0
+START ede2765a17894a00 demo attempt=1
+RETRY ede2765a17894a00 Учебная ошибка: fail
+START ede2765a17894a00 demo attempt=2
+RETRY ede2765a17894a00 Учебная ошибка: fail
+START ede2765a17894a00 demo attempt=3
+DEAD ede2765a17894a00 Учебная ошибка: fail
+Worker stopped

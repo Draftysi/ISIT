@@ -1,0 +1,14 @@
+api-tests: Total:  26; Passed: 26; Failed: 0
+cache-tests: Total: 25; Passed: 25; Failed: 0
+queue-tests: Total: 29; Passed: 29
+events-unit: Total: 5; Passed: 5
+events-tests: Total: 55; Passed: 55
+search-unit: Total: 7; Passed: 7
+search-tests: Total: 45; Passed: 45
+analytics-tests: Total: 14; Passed: 14
+analytics-compare: Total: 7; Passed: 7
+grafana-tests: Total: 8; Passed: 8
+Total automated assertions: 221/221
+Redis outage: PASS; ClickHouse outage and recovery: PASS
+Copy quality: PASS; Grafana live queries: PASS; benchmark: PASS
+OpenSearch regression enabled: True

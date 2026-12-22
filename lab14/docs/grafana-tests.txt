@@ -1,0 +1,9 @@
+[PASS] События по типам: 14 rows
+[PASS] События по дням: 30 rows
+[PASS] События по категориям: 4 rows
+[PASS] Активные участники: 5 rows
+[PASS] Доля ошибок сервера по дням: 30 rows
+[PASS] Поиск без результата: 2 rows
+[PASS] Последние события: 20 rows
+[PASS] Alert rule: threshold > 20
+Total: 8; Passed: 8

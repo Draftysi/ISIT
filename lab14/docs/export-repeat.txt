@@ -1,0 +1,13 @@
+Exported: 0; time: 0.017 s
+{
+    "postgres": {
+        "total": 22000,
+        "last": 22000
+    },
+    "clickhouse": {
+        "total": 22000,
+        "last": 22000,
+        "unique_ids": 22000
+    },
+    "outbox_pending": 0
+}

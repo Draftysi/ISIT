@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START eee835b7e513e59d report attempt=1
+DONE eee835b7e513e59d 0.03 s
+Worker stopped

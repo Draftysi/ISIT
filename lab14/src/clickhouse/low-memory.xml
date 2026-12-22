@@ -1,0 +1,5 @@
+<clickhouse>
+  <max_server_memory_usage>1610612736</max_server_memory_usage>
+  <background_schedule_pool_size>16</background_schedule_pool_size>
+  <mark_cache_size>67108864</mark_cache_size>
+</clickhouse>
