@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#426882"/></marker></defs>
+<rect width="1000" height="570" fill="#f3f7fa"/>
+<style>text{font-family:Arial,sans-serif;fill:#253b53;font-size:17px} .head{font-size:23px;font-weight:bold}.b{fill:white;stroke:#9db6ca;stroke-width:2;rx:12}.s{font-size:14px}.line{stroke:#426882;stroke-width:2;fill:none;marker-end:url(#ar)}</style>
+<text x="35" y="40" class="head">Интеграция AI в систему бронирования</text>
+<rect class="b" x="35" y="80" width="185" height="80"/><text x="127" y="108" text-anchor="middle">Клиент</text><text x="127" y="133" text-anchor="middle" class="s">REST API / textContent</text>
+<rect class="b" x="280" y="80" width="215" height="80"/><text x="387" y="108" text-anchor="middle">AiApiController</text><text x="387" y="133" text-anchor="middle" class="s">Авторизация, валидация</text>
+<rect class="b" x="555" y="80" width="230" height="80"/><text x="670" y="108" text-anchor="middle">AiFeatures / AiGuard</text><text x="670" y="133" text-anchor="middle" class="s">system + данные без секретов</text>
+<path class="line" d="M220 120H280"/><path class="line" d="M495 120H555"/>
+<rect class="b" x="555" y="205" width="230" height="86"/><text x="670" y="234" text-anchor="middle">AiService</text><text x="670" y="256" text-anchor="middle" class="s">Кеш, лимит, бюджет</text><text x="670" y="276" text-anchor="middle" class="s">Повторы / валидация</text>
+<path class="line" d="M670 160V205"/>
+<rect class="b" x="820" y="205" width="150" height="86"/><text x="895" y="235" text-anchor="middle">Redis</text><text x="895" y="257" text-anchor="middle" class="s">TTL / счётчики</text><path class="line" d="M785 248H820"/>
+<rect class="b" x="555" y="340" width="230" height="83"/><text x="670" y="368" text-anchor="middle">AiClient</text><text x="670" y="390" text-anchor="middle" class="s">Claude / OpenAI / mock</text><path class="line" d="M670 291V340"/>
+<rect class="b" x="820" y="340" width="150" height="83"/><text x="895" y="370" text-anchor="middle">AI API</text><text x="895" y="393" text-anchor="middle" class="s">или HTTP-заглушка</text><path class="line" d="M785 381H820"/>
+<rect class="b" x="280" y="205" width="215" height="86"/><text x="387" y="234" text-anchor="middle">PostgreSQL</text><text x="387" y="255" text-anchor="middle" class="s">bookings, ai_jobs, events</text><path class="line" d="M387 160V205"/>
+<rect class="b" x="35" y="205" width="185" height="86"/><text x="127" y="234" text-anchor="middle">Поиск (RAG)</text><text x="127" y="255" text-anchor="middle" class="s">OpenSearch / PostgreSQL</text><path class="line" d="M280 248H220"/>
+<rect class="b" x="280" y="340" width="215" height="83"/><text x="387" y="368" text-anchor="middle">Очередь и воркер</text><text x="387" y="391" text-anchor="middle" class="s">queued → processing → done</text><path class="line" d="M387 291V340"/><path class="line" d="M495 381H555"/>
+<path class="line" d="M555 248H495"/><text x="520" y="232" class="s" text-anchor="middle">лог</text>
+<text x="35" y="480" class="head">Фоновый сценарий</text><text x="35" y="510">POST → 202 + Location → очередь Redis → воркер → GET состояния → результат</text><text x="35" y="535" class="s">В журнале сохраняются метрики AI, но не тексты запросов и ответов.</text>
+</svg>

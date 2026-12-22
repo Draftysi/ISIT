@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 9730e37f23a56613 demo attempt=1
+DONE 9730e37f23a56613 20.03 s
+Worker stopped

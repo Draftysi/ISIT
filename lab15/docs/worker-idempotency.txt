@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 25f8c3b4159a1c6f notification attempt=1
+DONE 25f8c3b4159a1c6f 2.03 s
+Worker stopped

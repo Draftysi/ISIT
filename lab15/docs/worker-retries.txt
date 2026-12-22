@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START 7006b4a0dc1d822e demo attempt=1
+RETRY 7006b4a0dc1d822e Учебная ошибка: fail
+START 20456390a55696b1 demo attempt=1
+RETRY 20456390a55696b1 Учебная ошибка: flaky
+START 7006b4a0dc1d822e demo attempt=2
+RETRY 7006b4a0dc1d822e Учебная ошибка: fail
+START 20456390a55696b1 demo attempt=2
+RETRY 20456390a55696b1 Учебная ошибка: flaky
+START 7006b4a0dc1d822e demo attempt=3
+DEAD 7006b4a0dc1d822e Учебная ошибка: fail
+START 20456390a55696b1 demo attempt=3
+DONE 20456390a55696b1 1.00 s
+Worker stopped

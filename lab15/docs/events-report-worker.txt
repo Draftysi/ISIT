@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 9e82071bc4fd49ae report attempt=1
+DONE 9e82071bc4fd49ae 0.04 s
+Worker stopped

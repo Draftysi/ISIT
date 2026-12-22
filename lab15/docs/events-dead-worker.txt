@@ -1,0 +1,8 @@
+Возвращено в очередь: 0
+START a60d967c8575b9a3 demo attempt=1
+RETRY a60d967c8575b9a3 Учебная ошибка: fail
+START a60d967c8575b9a3 demo attempt=2
+RETRY a60d967c8575b9a3 Учебная ошибка: fail
+START a60d967c8575b9a3 demo attempt=3
+DEAD a60d967c8575b9a3 Учебная ошибка: fail
+Worker stopped
