@@ -1,0 +1,5 @@
+CPU: 13th Gen Intel(R) Core(TM) i7-13620H
+RAM: 15.63 GiB
+Host OS: Майкрософт Windows 11 IoT Корпоративная LTSC
+Docker Desktop: Linux containers; PHP built-in server, 4 workers + parent
+Docker VM: CPUs=16 RAM bytes=8132628480

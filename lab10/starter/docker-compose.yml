@@ -1,0 +1,60 @@
+# PostgreSQL 16 и Redis 7 для лабораторной работы №10
+# Запуск:           docker compose up -d
+# Консоль psql:     docker compose exec db psql -U postgres -d taskapp
+# Консоль Redis:    docker compose exec redis redis-cli
+# Если порт 5434 или 6380 занят (например, у вас уже установлен Redis или работает база из лабораторной работы №9),
+# запустите на других портах:  DB_PORT=5436 REDIS_PORT=6382 docker compose up -d
+# и передайте те же порты приложению:  DB_PORT=5436 REDIS_PORT=6382 php -S localhost:8000 -t public
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: taskapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    volumes:
+      - ./sql:/sql
+      - pgdata10:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taskapp"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-lru"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: taskapp
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PHP_CLI_SERVER_WORKERS: 4
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - .:/work/app
+      - ../docs:/work/docs
+      - ../images:/work/images
+      - ../README.md:/work/README.md
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  pgdata10:

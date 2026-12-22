@@ -1,0 +1,5 @@
+**/storage/login.log
+**/.env
+**/vendor/
+**/node_modules/
+**/*.log

@@ -1,0 +1,34 @@
+API TESTS
+==============================
+
+[PASS] Access without token (HTTP 401)
+[PASS] Invalid password (HTTP 401)
+[PASS] Admin login (HTTP 200)
+[PASS] Admin role
+[PASS] User login (HTTP 200)
+[PASS] User role
+[PASS] Current user (HTTP 200)
+[PASS] Rooms list (HTTP 200)
+[PASS] Bookings list (HTTP 200)
+[PASS] Admin access to users (HTTP 200)
+[PASS] User access to users denied (HTTP 403)
+[PASS] Search by subject
+[PASS] Filter by status
+[PASS] Create booking (HTTP 201)
+[PASS] Booking owner
+[PASS] Get booking by ID (HTTP 200)
+[PASS] Overlapping booking (HTTP 422)
+[PASS] Invalid participants count (HTTP 422)
+[PASS] Admin creates booking (HTTP 201)
+[PASS] Foreign booking update denied (HTTP 403)
+[PASS] Foreign booking deletion denied (HTTP 403)
+[PASS] Cancel own booking
+[PASS] Delete own booking (HTTP 204)
+[PASS] Deleted booking not found (HTTP 404)
+[PASS] Logout (HTTP 204)
+[PASS] Revoked token rejected (HTTP 401)
+
+==============================
+Total:  26
+Passed: 26
+Failed: 0

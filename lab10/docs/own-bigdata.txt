@@ -1,0 +1,2 @@
+Bookings: 100005; load: 1.185 s
+Cache keys removed: 0
