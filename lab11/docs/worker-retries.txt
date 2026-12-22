@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START df54c8c7da207104 demo attempt=1
+RETRY df54c8c7da207104 Учебная ошибка: fail
+START f9e602831d69601d demo attempt=1
+RETRY f9e602831d69601d Учебная ошибка: flaky
+START df54c8c7da207104 demo attempt=2
+RETRY df54c8c7da207104 Учебная ошибка: fail
+START f9e602831d69601d demo attempt=2
+RETRY f9e602831d69601d Учебная ошибка: flaky
+START df54c8c7da207104 demo attempt=3
+DEAD df54c8c7da207104 Учебная ошибка: fail
+START f9e602831d69601d demo attempt=3
+DONE f9e602831d69601d 1.02 s
+Worker stopped

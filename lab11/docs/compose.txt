@@ -1,0 +1,236 @@
+ Image isit-lab11-own-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 634B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 693B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/isit-lab11-php-base:local
+#3 DONE 10.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041
+#5 resolve docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN if ! php -m | grep -qx redis; then     apt-get update &&     apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c &&     docker-php-ext-install -j2 pdo_pgsql &&     (php -m | grep -qx curl || docker-php-ext-install -j2 curl) &&     (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring) &&     pecl install redis-6.3.0 &&     docker-php-ext-enable redis &&     rm -rf /var/lib/apt/lists/*;     fi
+#6 DONE 0.2s
+
+#7 [3/4] RUN php -m | grep -qx pcntl || docker-php-ext-install -j2 pcntl
+#7 0.830 Configuring for:
+#7 0.830 PHP Version:             8.4
+#7 0.830 PHP Api Version:         20240924
+#7 0.830 Zend Module Api No:      20240924
+#7 0.830 Zend Extension Api No:   420240924
+#7 1.293 checking for grep that handles long lines and -e... /usr/bin/grep
+#7 1.294 checking for egrep... /usr/bin/grep -E
+#7 1.295 checking for a sed that does not truncate output... /usr/bin/sed
+#7 1.314 checking build system type... x86_64-pc-linux-gnu
+#7 1.317 checking host system type... x86_64-pc-linux-gnu
+#7 1.317 checking target system type... x86_64-pc-linux-gnu
+#7 1.335 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#7 1.359 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#7 1.366 checking for gawk... no
+#7 1.366 checking for nawk... nawk
+#7 1.366 checking if nawk is broken... no
+#7 1.368 checking for pkg-config... /usr/bin/pkg-config
+#7 1.368 checking pkg-config is at least version 0.9.0... yes
+#7 1.369 checking for cc... cc
+#7 1.385 checking whether the C compiler works... yes
+#7 1.410 checking for C compiler default output file name... a.out
+#7 1.411 checking for suffix of executables...
+#7 1.432 checking whether we are cross compiling... no
+#7 1.467 checking for suffix of object files... o
+#7 1.480 checking whether the compiler supports GNU C... yes
+#7 1.492 checking whether cc accepts -g... yes
+#7 1.504 checking for cc option to enable C11 features... none needed
+#7 1.532 checking how to run the C preprocessor... cc -E
+#7 1.565 checking for egrep -e... (cached) /usr/bin/grep -E
+#7 1.565 checking for icc... no
+#7 1.571 checking for suncc... no
+#7 1.577 checking for system library directory... lib
+#7 1.577 checking if compiler supports -Wl,-rpath,... yes
+#7 1.613 checking for PHP prefix... /usr/local
+#7 1.613 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#7 1.613 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#7 1.613 checking for PHP installed headers prefix... /usr/local/include/php
+#7 1.613 checking if debugging is enabled... no
+#7 1.626 checking if PHP is built with thread safety (ZTS)... no
+#7 1.635
+#7 1.635 Configuring extension
+#7 1.635 checking whether to enable pcntl support... yes, shared
+#7 1.637 checking for fork... yes
+#7 1.663 checking for sigaction... yes
+#7 1.687 checking for waitpid... yes
+#7 1.710 checking for forkx... no
+#7 1.736 checking for getcpuid... no
+#7 1.761 checking for getpriority... yes
+#7 1.784 checking for pidfd_open... yes
+#7 1.806 checking for pset_bind... no
+#7 1.830 checking for pthread_set_qos_class_self_np... no
+#7 1.856 checking for rfork... no
+#7 1.881 checking for sched_setaffinity... yes
+#7 1.905 checking for setpriority... yes
+#7 1.929 checking for sigwaitinfo... yes
+#7 1.954 checking for sigtimedwait... yes
+#7 1.977 checking for unshare... yes
+#7 1.999 checking for wait3... yes
+#7 2.021 checking for wait4... yes
+#7 2.043 checking for waitid... yes
+#7 2.065 checking for cc options needed to detect all undeclared functions... none needed
+#7 2.086 checking for WIFCONTINUED... no
+#7 2.113 checking whether WIFCONTINUED is declared... yes
+#7 2.132 checking whether WCONTINUED is declared... yes
+#7 2.148 checking whether WEXITED is declared... yes
+#7 2.164 checking whether WSTOPPED is declared... yes
+#7 2.180 checking whether WNOWAIT is declared... yes
+#7 2.195 checking whether P_ALL is declared... yes
+#7 2.211 checking whether P_PIDFD is declared... yes
+#7 2.227 checking whether P_UID is declared... no
+#7 2.241 checking whether P_JAILID is declared... no
+#7 2.255 checking if sched_getcpu is supported... no
+#7 2.266 checking for siginfo_t... yes
+#7 2.295
+#7 2.295 Configuring libtool
+#7 2.295 checking for a sed that does not truncate output... /usr/bin/sed
+#7 2.297 checking for ld used by cc... /usr/bin/ld
+#7 2.300 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#7 2.301 checking for /usr/bin/ld option to reload object files... -r
+#7 2.301 checking for BSD-compatible nm... /usr/bin/nm -B
+#7 2.303 checking whether ln -s works... yes
+#7 2.303 checking how to recognize dependent libraries... pass_all
+#7 2.313 checking for stdio.h... yes
+#7 2.325 checking for stdlib.h... yes
+#7 2.338 checking for string.h... yes
+#7 2.352 checking for inttypes.h... yes
+#7 2.366 checking for stdint.h... yes
+#7 2.379 checking for strings.h... yes
+#7 2.393 checking for sys/stat.h... yes
+#7 2.408 checking for sys/types.h... yes
+#7 2.421 checking for unistd.h... yes
+#7 2.438 checking for dlfcn.h... yes
+#7 2.453 checking the maximum length of command line arguments... 1572864
+#7 2.456 checking command to parse /usr/bin/nm -B output from cc object... ok
+#7 2.494 checking for objdir... .libs
+#7 2.496 checking for ar... ar
+#7 2.496 checking for ranlib... ranlib
+#7 2.496 checking for strip... strip
+#7 2.526 checking if cc supports -fno-rtti -fno-exceptions... no
+#7 2.538 checking for cc option to produce PIC... -fPIC
+#7 2.538 checking if cc PIC flag -fPIC works... yes
+#7 2.549 checking if cc static flag -static works... yes
+#7 2.592 checking if cc supports -c -o file.o... yes
+#7 2.608 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#7 2.616 checking whether -lc should be explicitly linked in... no
+#7 2.630 checking dynamic linker characteristics... GNU/Linux ld.so
+#7 2.640 checking how to hardcode library paths into programs... immediate
+#7 2.640 checking whether stripping libraries is possible... yes
+#7 2.641 checking if libtool supports shared libraries... yes
+#7 2.641 checking whether to build shared libraries... yes
+#7 2.641 checking whether to build static libraries... no
+#7 2.734
+#7 2.734 creating libtool
+#7 2.744 appending configuration tag "CXX" to libtool
+#7 2.748
+#7 2.748 Generating files
+#7 2.760 configure: creating build directories
+#7 2.773 configure: creating Makefile
+#7 2.775 configure: patching config.h.in
+#7 2.777 configure: creating ./config.status
+#7 2.807 config.status: creating config.h
+#7 2.828 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/pcntl.c -o pcntl.lo  -MMD -MF pcntl.dep -MT pcntl.lo
+#7 2.828 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/php_signal.c -o php_signal.lo  -MMD -MF php_signal.dep -MT php_signal.lo
+#7 2.885 mkdir .libs
+#7 2.886  cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/pcntl.c -MMD -MF pcntl.dep -MT pcntl.lo  -fPIC -DPIC -o .libs/pcntl.o
+#7 2.886  cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/php_signal.c -MMD -MF php_signal.dep -MT php_signal.lo  -fPIC -DPIC -o .libs/php_signal.o
+#7 3.261 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pcntl.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pcntl/modules  pcntl.lo php_signal.lo
+#7 3.315 cc -shared  .libs/pcntl.o .libs/php_signal.o   -Wl,-O1 -Wl,-soname -Wl,pcntl.so -o .libs/pcntl.so
+#7 3.325 creating pcntl.la
+#7 3.330 (cd .libs && rm -f pcntl.la && ln -s ../pcntl.la pcntl.la)
+#7 3.331 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=install cp ./pcntl.la /usr/src/php/ext/pcntl/modules
+#7 3.348 cp ./.libs/pcntl.so /usr/src/php/ext/pcntl/modules/pcntl.so
+#7 3.349 cp ./.libs/pcntl.lai /usr/src/php/ext/pcntl/modules/pcntl.la
+#7 3.360 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pcntl/modules
+#7 3.363 ----------------------------------------------------------------------
+#7 3.363 Libraries have been installed in:
+#7 3.363    /usr/src/php/ext/pcntl/modules
+#7 3.363
+#7 3.363 If you ever happen to want to link against installed libraries
+#7 3.363 in a given directory, LIBDIR, you must either use libtool, and
+#7 3.363 specify the full pathname of the library, or use the `-LLIBDIR'
+#7 3.363 flag during linking and do at least one of the following:
+#7 3.363    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#7 3.363      during execution
+#7 3.363    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#7 3.363      during linking
+#7 3.363    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#7 3.363    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#7 3.363
+#7 3.363 See any operating system documentation about shared libraries for
+#7 3.363 more information, such as the ld(1) and ld.so(8) manual pages.
+#7 3.364 ----------------------------------------------------------------------
+#7 3.365
+#7 3.366 Build complete.
+#7 3.366 Don't forget to run 'make test'.
+#7 3.367
+#7 3.377 + strip --strip-all modules/pcntl.so
+#7 3.391 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#7 3.432 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#7 3.434 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#7 3.437 find . -name \*.la -o -name \*.a | xargs rm -f
+#7 3.439 find . -name \*.so | xargs rm -f
+#7 3.441 find . -name .libs -a -type d|xargs rm -rf
+#7 3.443 rm -f libphp.la      modules/* libs/*
+#7 3.444 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#7 3.444 rm -f ext/opcache/jit/ir/minilua
+#7 3.445 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#7 3.446 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#7 3.447 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#7 DONE 3.6s
+
+#8 [4/4] WORKDIR /work/app
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:42b820a3e2d3de315b7f0b927dc5763221289b4a58472d419da06790a6027978 done
+#9 exporting config sha256:ffae14d4e0ab83bbc2c946e2ca0eab3ebad1561efa0aba9453d7a27df266af5d done
+#9 exporting attestation manifest sha256:92eb85af293c38bba3805e12dd4d52c9c724153700deb67896b87ee166465c99
+#9 exporting attestation manifest sha256:92eb85af293c38bba3805e12dd4d52c9c724153700deb67896b87ee166465c99 done
+#9 exporting manifest list sha256:3b17ef9ef5c7bbc6c4b8334a6613b8bb7a4536710daa19871e2f2cfc6c7f358f done
+#9 naming to docker.io/library/isit-lab11-own-app:latest done
+#9 unpacking to docker.io/library/isit-lab11-own-app:latest 0.0s done
+#9 DONE 0.2s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image isit-lab11-own-app Built
+ Network isit-lab11-own_default Creating
+ Volume isit-lab11-own_redisdata Creating
+ Volume isit-lab11-own_pgdata Creating
+ Volume isit-lab11-own_redisdata Created
+ Volume isit-lab11-own_pgdata Created
+ Network isit-lab11-own_default Created
+ Container isit-lab11-own-redis-1 Creating
+ Container isit-lab11-own-db-1 Creating
+ Container isit-lab11-own-redis-1 Created
+ Container isit-lab11-own-db-1 Created
+ Container isit-lab11-own-app-1 Creating
+ Container isit-lab11-own-app-1 Created
+ Container isit-lab11-own-db-1 Starting
+ Container isit-lab11-own-redis-1 Starting
+ Container isit-lab11-own-db-1 Started
+ Container isit-lab11-own-redis-1 Started
+ Container isit-lab11-own-app-1 Starting
+ Container isit-lab11-own-app-1 Started
+ Container isit-lab11-own-db-1 Waiting
+ Container isit-lab11-own-redis-1 Waiting
+ Container isit-lab11-own-app-1 Waiting
+ Container isit-lab11-own-app-1 Healthy
+ Container isit-lab11-own-redis-1 Healthy
+ Container isit-lab11-own-db-1 Healthy

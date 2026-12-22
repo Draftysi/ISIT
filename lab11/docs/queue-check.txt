@@ -1,0 +1,4 @@
+push: {"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}
+reserve: {"queued":0,"processing":1,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+ack: {"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+Очередь работает

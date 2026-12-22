@@ -1,0 +1,16 @@
+UTC: 2026-12-12T22:32:07.3175182Z
+Restart policy: unless-stopped
+Job: 667c11fd1b647333
+Before crash: {"queued":0,"processing":1,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+RestartCount before: 0
+Killing PHP worker PID 7 (SIGKILL)
+RestartCount after: 1
+Database rows for job: 1
+After recovery: {"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}
+Worker log:
+Возвращено в очередь: 0
+START 667c11fd1b647333 demo attempt=1
+Возвращено в очередь: 1
+START 667c11fd1b647333 demo attempt=1
+DONE 667c11fd1b647333 20.02 s
+PASS: automatic Docker restart, recovered job, exactly one database row, empty queue.

@@ -1,0 +1,4 @@
+Возвращено в очередь: 1
+START dce625009deb6145 demo attempt=1
+DONE dce625009deb6145 20.02 s
+Worker stopped
