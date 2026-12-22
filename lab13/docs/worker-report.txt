@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START bfc6d10d34d9b4fb report attempt=1
+DONE bfc6d10d34d9b4fb 0.03 s
+Worker stopped

@@ -1,0 +1,6 @@
+{
+    "index": "bookings13_v20261212235451_598f0f",
+    "count": 100007,
+    "seconds": 4.215,
+    "documents_per_second": 23728.87
+}

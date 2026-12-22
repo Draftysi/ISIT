@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START 726b7872df2e6496 demo attempt=1
+DONE 726b7872df2e6496 20.02 s
+Worker stopped

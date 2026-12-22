@@ -1,0 +1,1 @@
+[PASS] Redis stopped | expected: 503, one server_error | actual: [503,[{"type":"server_error","details":"{\"file\": \"Queue.php\", \"line\": 23, \"path\": \"\/api\/queue\/stats\", \"class\": \"RedisException\", \"method\": \"GET\", \"status\": 503}","request_id":"9f8a18146d6bc085"}]]

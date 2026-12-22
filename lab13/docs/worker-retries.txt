@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START d30a792e050b9977 demo attempt=1
+RETRY d30a792e050b9977 Учебная ошибка: fail
+START b48109bdaccb2468 demo attempt=1
+RETRY b48109bdaccb2468 Учебная ошибка: flaky
+START d30a792e050b9977 demo attempt=2
+RETRY d30a792e050b9977 Учебная ошибка: fail
+START b48109bdaccb2468 demo attempt=2
+RETRY b48109bdaccb2468 Учебная ошибка: flaky
+START d30a792e050b9977 demo attempt=3
+DEAD d30a792e050b9977 Учебная ошибка: fail
+START b48109bdaccb2468 demo attempt=3
+DONE b48109bdaccb2468 1.00 s
+Worker stopped

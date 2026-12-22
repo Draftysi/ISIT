@@ -1,0 +1,70 @@
+[PASS] Соединение с OpenSearch | expected: версия 2.x | actual: 2.17.1
+[PASS] Псевдоним и исходные данные | expected: один индекс, 5 документов | actual: [["bookings13_v20261212235410_5c68ad"],5]
+[PASS] Русский анализатор | expected: 3 одинаковые основы | actual: ["договор","договор","договор"]
+[PASS] Некорректный bulk | expected: ошибка элемента, число документов неизменно | actual: [true,5]
+[PASS] Без авторизации | expected: 401 | actual: 401
+[PASS] Создание Обсуждение договоров | expected: 201, queued | actual: [201,"queued"]
+[PASS] Создание <script>alert(1)</script> Кристалл | expected: 201, queued | actual: [201,"queued"]
+[PASS] Создание Собрание команды | expected: 201, queued | actual: [201,"queued"]
+[PASS] Воркер остановлен | expected: новая запись ещё не найдена, queued=3 | actual: [[],{"queued":3,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}]
+Возвращено в очередь: 0
+START 00511fadf1d5fb97 search_index attempt=1
+DONE 00511fadf1d5fb97 0.35 s
+START e6b528d357519544 search_index attempt=1
+DONE e6b528d357519544 1.00 s
+START bc4b0fa629e4c033 search_index attempt=1
+DONE bc4b0fa629e4c033 1.01 s
+Worker stopped
+[PASS] Синхронизация после запуска | expected: 8 документов, очередь пуста | actual: [8,{"queued":0,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":null}]
+[PASS] Поиск: договор | expected: HTTP 200, opensearch, нужный ID | actual: [200,"opensearch",[6]]
+[PASS] Поиск: договры | expected: HTTP 200, opensearch, нужный ID | actual: [200,"opensearch",[6]]
+[PASS] Поиск: договоров обсуждение | expected: HTTP 200, opensearch, нужный ID | actual: [200,"opensearch",[6,3]]
+[PASS] Релевантность | expected: целевое бронирование первое | actual: [6,3]
+[PASS] Поиск по номеру комнаты | expected: бронирование комнаты 101 | actual: [1,6]
+[PASS] Комбинированные фильтры | expected: только active / room 1 | actual: {"total":1,"results":[{"id":6,"title":"Обсуждение договоров","room_id":1,"room_title":"Переговорная 101","description":"1 этаж","status":"active","starts_at":"2027-01-20T10:00:00","ends_at":"2027-01-20T10:30:00","participants":2,"score":5.8542633,"highlight":{"title":["Обсуждение <mark>договоров<\/mark>"]}}],"aggregations":{"statuses":[{"key":"active","doc_count":1}],"rooms":[{"key":1,"doc_count":1}]},"engine":"opensearch","took_ms":24.54,"message":""}
+[PASS] Пустой результат фильтра | expected: 200, 0, message | actual: [200,{"total":0,"results":[],"aggregations":{"statuses":[],"rooms":[]},"engine":"opensearch","took_ms":14.134,"message":"Ничего не найдено"}]
+[PASS] Пагинация | expected: total 8, 4 разных ID | actual: [8,8,[1,2],[3,4]]
+[PASS] Группировка | expected: сумма по статусам и комнатам = 8 | actual: {"statuses":[{"key":"active","doc_count":7},{"key":"done","doc_count":1}],"rooms":[{"key":1,"doc_count":2},{"key":2,"doc_count":2},{"key":3,"doc_count":2},{"key":4,"doc_count":1},{"key":5,"doc_count":1}]}
+[PASS] Подсветка и XSS | expected: mark, нет сырого script, есть &lt;script | actual: &lt;script&gt;alert(1)&lt;&#x2F;script&gt; <mark>Кристалл</mark>
+[PASS] Синонимы | expected: найдено собрание | actual: [1,8,4]
+[PASS] Подсказки | expected: целевой ID, максимум 5 | actual: [7]
+[PASS] Нет совпадений | expected: 200, 0, message | actual: {"total":0,"results":[],"aggregations":{"statuses":[],"rooms":[]},"engine":"opensearch","took_ms":12.451,"message":"Ничего не найдено"}
+[PASS] Валидация  | expected: 422 | actual: 422
+[PASS] Валидация q[]=a | expected: 422 | actual: 422
+[PASS] Валидация q=a&limit=0 | expected: 422 | actual: 422
+[PASS] Валидация q=a&offset=10000 | expected: 422 | actual: 422
+[PASS] Валидация q=a&status=x | expected: 422 | actual: 422
+[PASS] Валидация q=a&room_id=x | expected: 422 | actual: 422
+[PASS] Валидация q=a&limit=100&offset=9999 | expected: 422 | actual: 422
+[PASS] Принудительный fallback | expected: 200, postgres, score null | actual: [200,"postgres",{"total":1,"results":[{"id":6,"title":"Обсуждение договоров","room_id":1,"room_title":"Переговорная 101","description":"1 этаж","status":"active","starts_at":"2027-01-20T10:00:00","ends_at":"2027-01-20T10:30:00","participants":2,"score":null,"highlight":[]}],"aggregations":{"statuses":[{"key":"active","doc_count":1}],"rooms":[{"key":1,"doc_count":1}]},"engine":"postgres","took_ms":2.566,"message":"Упрощённый поиск PostgreSQL"}]
+[PASS] Журнал поиска | expected: type search, query, found, took_ms, request_id | actual: {"id":23,"occurred_at":"2026-12-12 23:54:17.084965+00","type":"search","category":"search","user_id":2,"entity_type":null,"entity_id":null,"description":"Полнотекстовый поиск","details":{"found":1,"query":"договоры","engine":"opensearch","status":"","room_id":null,"took_ms":16.249},"ip":"127.0.0.1","request_id":"6a090b87e018b1b7","user_name":"Иван Петров"}
+[PASS] Защита журнала поисковых запросов | expected: [redacted] | actual: {"found":0,"query":"[redacted]","engine":"opensearch","status":"","room_id":null,"took_ms":9.205}
+[PASS] Изменение в PostgreSQL | expected: 200, queued | actual: [200,"queued"]
+[PASS] Отставание копии | expected: старое название ещё доступно | actual: [6]
+Возвращено в очередь: 0
+START 0882ba865908e8b0 search_index attempt=1
+DONE 0882ba865908e8b0 1.00 s
+Worker stopped
+[PASS] Обновление индекса | expected: новое есть, старого нет | actual: [[6],[]]
+[PASS] Изменение комнаты | expected: 200, queued | actual: [200,"queued"]
+Возвращено в очередь: 0
+START 24441db725a5720c search_index attempt=1
+DONE 24441db725a5720c 0.04 s
+Worker stopped
+[PASS] Синхронизация связанного поля | expected: описание комнаты найдено | actual: [1,6]
+[PASS] Подготовка сравнения весов | expected: 200, queued | actual: [200,"queued"]
+Возвращено в очередь: 0
+START a712c116196502b1 search_index attempt=1
+DONE a712c116196502b1 0.52 s
+Worker stopped
+[PASS] Вес поля title^3 | expected: тема выше расположения комнаты | actual: [8,1,6]
+[PASS] Удаление из БД | expected: 204, queued | actual: [204,"queued"]
+Возвращено в очередь: 0
+START 7fd1fe9081605750 search_index attempt=1
+DONE 7fd1fe9081605750 0.80 s
+Worker stopped
+[PASS] Удаление из индекса | expected: целевого ID нет | actual: []
+[PASS] Идемпотентность | expected: 7 документов, повторное удаление не ошибка | actual: 7
+[PASS] Перестроение и атомарное переключение | expected: новый индекс, 7 документов, старый удалён | actual: [{"bookings13_v20261212235410_5c68ad":{"aliases":{"bookings13":[]}}},{"index":"bookings13_v20261212235431_783807","count":7,"seconds":0.146,"documents_per_second":48.07},["bookings13_v20261212235431_783807"]]
+[PASS] PostgreSQL FTS | expected: нужный ID | actual: [7]
+Total: 45; Passed: 45
