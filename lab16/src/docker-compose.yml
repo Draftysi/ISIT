@@ -1,0 +1,277 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: room_booking_lab16
+      POSTGRES_INITDB_ARGS: "--locale=C.utf8"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "127.0.0.1:${DB_PORT:-5445}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d room_booking_lab16"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-lru"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6391}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  opensearch:
+    profiles: [search, full]
+    networks:
+      default:
+        ipv4_address: "${LAB16_NET_PREFIX:-10.214.18}.10"
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: ${OPENSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}
+      bootstrap.memory_lock: "false"
+    ports:
+      - "127.0.0.1:${OPENSEARCH_PORT:-9207}:9200"
+    volumes:
+      - searchdata:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  app:
+    profiles: [app]
+    command: ["sh", "-c", "php bin/init-db.php && exec php -d memory_limit=512M -S 0.0.0.0:8000 -t public"]
+    build:
+      context: .
+      args:
+        PHP_BASE: ${LAB16_PHP_BASE:-php:8.4-cli}
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      AI_LIMIT: ${AI_LIMIT:-20}
+      AI_DAILY_TOKENS: ${AI_DAILY_TOKENS:-20000}
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-0}
+      CLICKHOUSE_ENABLED: ${CLICKHOUSE_ENABLED:-0}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: room_booking_lab16
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CLICKHOUSE_URL: "http://clickhouse:8123"
+      EVENT_EXPORT_MODE: ${EVENT_EXPORT_MODE:-watermark}
+      OPENSEARCH_URL: "http://opensearch:9200"
+      LAB16_SKIP_SEARCH: ${LAB16_SKIP_SEARCH:-1}
+      PHP_CLI_SERVER_WORKERS: 4
+      SLOW_MS: ${SLOW_MS:-150}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8023}:8000"
+    volumes:
+      - .:/work/app
+      - ../docs:/work/docs
+      - ../images:/work/images
+      - ../README.md:/work/README.md:ro
+      - ../../lab15/src:/baseline:ro
+
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    profiles: [background, app]
+    build:
+      context: .
+      args:
+        PHP_BASE: ${LAB16_PHP_BASE:-php:8.4-cli}
+    init: true
+    command: ["sh", "-c", "php bin/init-db.php && exec php bin/worker.php"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      AI_LIMIT: ${AI_LIMIT:-20}
+      AI_DAILY_TOKENS: ${AI_DAILY_TOKENS:-20000}
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-0}
+      CLICKHOUSE_ENABLED: ${CLICKHOUSE_ENABLED:-0}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: room_booking_lab16
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CLICKHOUSE_URL: "http://clickhouse:8123"
+      EVENT_EXPORT_MODE: ${EVENT_EXPORT_MODE:-watermark}
+      OPENSEARCH_URL: "http://opensearch:9200"
+    volumes:
+      - .:/work/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  search-worker:
+    profiles: [search, full]
+    build:
+      context: .
+      args:
+        PHP_BASE: ${LAB16_PHP_BASE:-php:8.4-cli}
+    init: true
+    command: ["sh", "-c", "php bin/init-db.php && exec php bin/worker.php --queue=search"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      AI_LIMIT: ${AI_LIMIT:-20}
+      AI_DAILY_TOKENS: ${AI_DAILY_TOKENS:-20000}
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-0}
+      CLICKHOUSE_ENABLED: ${CLICKHOUSE_ENABLED:-0}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: room_booking_lab16
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CLICKHOUSE_URL: "http://clickhouse:8123"
+      EVENT_EXPORT_MODE: ${EVENT_EXPORT_MODE:-watermark}
+      OPENSEARCH_URL: "http://opensearch:9200"
+    volumes:
+      - .:/work/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+
+  clickhouse:
+    profiles: [analytics, full]
+    image: clickhouse/clickhouse-server:25.8
+    networks:
+      default:
+        ipv4_address: "${LAB16_NET_PREFIX:-10.214.18}.11"
+    environment:
+      TZ: UTC
+      CLICKHOUSE_DB: analytics
+      CLICKHOUSE_USER: app
+      CLICKHOUSE_PASSWORD: secret
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "127.0.0.1:${CLICKHOUSE_PORT:-8127}:8123"
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./clickhouse/low-memory.xml:/etc/clickhouse-server/config.d/low-memory.xml:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user app --password secret --query 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  grafana:
+    profiles: [analytics, full]
+    image: grafana/grafana:11.6.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource 4.8.2
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3004}:3000"
+    volumes:
+      - grafanadata:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+  events-worker:
+    profiles: [analytics, full]
+    build:
+      context: .
+      args:
+        PHP_BASE: ${LAB16_PHP_BASE:-php:8.4-cli}
+    init: true
+    command: ["sh", "-c", "php bin/init-db.php && exec php bin/worker.php --queue=events"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      AI_LIMIT: ${AI_LIMIT:-20}
+      AI_DAILY_TOKENS: ${AI_DAILY_TOKENS:-20000}
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-0}
+      CLICKHOUSE_ENABLED: ${CLICKHOUSE_ENABLED:-0}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: room_booking_lab16
+      DB_USER: postgres
+      DB_PASSWORD: secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CLICKHOUSE_URL: "http://clickhouse:8123"
+      OPENSEARCH_URL: "http://opensearch:9200"
+      EVENT_EXPORT_MODE: ${EVENT_EXPORT_MODE:-watermark}
+    volumes:
+      - .:/work/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+volumes:
+  chdata:
+  grafanadata:
+  searchdata:
+  pgdata:
+  redisdata:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${LAB16_NET_PREFIX:-10.214.18}.0/24"
+          ip_range: "${LAB16_NET_PREFIX:-10.214.18}.128/25"

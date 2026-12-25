@@ -1,0 +1,55 @@
+ Image isit-lab16-own-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 592B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/isit-lab11-php-base:local
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041
+#5 resolve docker.io/library/isit-lab11-php-base:local@sha256:d12ea409b243ab71c5a0cfc40560c0f6df868892e4f1046ef44f5dafca69d041 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN if ! php -m | grep -qx redis; then     apt-get update &&     apt-get install -y --no-install-recommends libpq-dev libcurl4-openssl-dev libonig-dev autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c &&     docker-php-ext-install -j2 pdo_pgsql &&     (php -m | grep -qx curl || docker-php-ext-install -j2 curl) &&     (php -m | grep -qx mbstring || docker-php-ext-install -j2 mbstring) &&     pecl install redis-6.3.0 &&     docker-php-ext-enable redis &&     rm -rf /var/lib/apt/lists/*;     fi
+#6 CACHED
+
+#7 [3/4] RUN php -m | grep -qx pcntl || docker-php-ext-install -j2 pcntl
+#7 CACHED
+
+#8 [4/4] WORKDIR /work/app
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:79bb62b64639844c169f961bd59fd5ac361f29347f5afbdf524a826af94a9308 0.0s done
+#9 exporting config sha256:83280a627285ca208df20aef75c68ac3e59b020decba67406caaa4c228dae4ec done
+#9 exporting attestation manifest sha256:1be057c84d8d8f45db94cf302b91d0943b361b1502848ccf68800edfe3031103 done
+#9 exporting manifest list sha256:1c18fb2b87e75338e5db19c29d4a9e706597b22fb22413f0b420501a797ac60d done
+#9 naming to docker.io/library/isit-lab16-own-app:latest done
+#9 unpacking to docker.io/library/isit-lab16-own-app:latest 0.0s done
+#9 DONE 0.1s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image isit-lab16-own-app Built
+ Container isit-lab16-own-app-1 Running
+ Container isit-lab16-own-redis-1 Running
+ Container isit-lab16-own-db-1 Running
+ Container isit-lab16-own-redis-1 Waiting
+ Container isit-lab16-own-db-1 Waiting
+ Container isit-lab16-own-redis-1 Healthy
+ Container isit-lab16-own-db-1 Healthy
+ Container isit-lab16-own-db-1 Waiting
+ Container isit-lab16-own-app-1 Waiting
+ Container isit-lab16-own-redis-1 Waiting
+ Container isit-lab16-own-db-1 Healthy
+ Container isit-lab16-own-app-1 Healthy
+ Container isit-lab16-own-redis-1 Healthy

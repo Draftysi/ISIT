@@ -1,0 +1,6 @@
+
+/src/storage/
+.env
+*.err
+
+*.err

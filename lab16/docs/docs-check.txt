@@ -1,0 +1,18 @@
+[PASS] architecture.md exists and substantial | 3131
+[PASS] architecture.md no template placeholders
+[PASS] testing.md exists and substantial | 3536
+[PASS] testing.md no template placeholders
+[PASS] changes.md exists and substantial | 3302
+[PASS] changes.md no template placeholders
+[PASS] demo.md exists and substantial | 2360
+[PASS] demo.md no template placeholders
+[PASS] Architecture: component table and request path
+[PASS] Architecture diagram exists
+[PASS] Testing: >=12 table rows and expected/actual
+[PASS] Changes: baseline and measured results
+[PASS] Demo: timings and backup plan
+[PASS] README title, goal, functions, testing, conclusion
+[PASS] README launch, optimization, demo, checklist
+[PASS] README no placeholders
+[PASS] README image links
+Total: 17; Passed: 17; Failed: 0

@@ -1,0 +1,4 @@
+Возвращено в очередь: 1
+START 5b6745be427507ae demo attempt=1
+DONE 5b6745be427507ae 20.05 s
+Worker stopped

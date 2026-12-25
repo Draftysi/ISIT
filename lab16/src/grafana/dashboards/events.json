@@ -1,0 +1,449 @@
+{
+  "uid": "lab16-events",
+  "title": "Журнал событий: обзор",
+  "tags": [
+    "lab14",
+    "clickhouse"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "event_type",
+        "label": "Тип события",
+        "type": "custom",
+        "query": "login,login_failed,logout,booking_created,booking_updated,booking_deleted,room_created,room_updated,room_deleted,user_created,user_updated,user_deleted,server_error,report_requested,report_downloaded,job_completed,job_dead,search",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "text": "login",
+            "value": "login",
+            "selected": false
+          },
+          {
+            "text": "login_failed",
+            "value": "login_failed",
+            "selected": false
+          },
+          {
+            "text": "logout",
+            "value": "logout",
+            "selected": false
+          },
+          {
+            "text": "booking_created",
+            "value": "booking_created",
+            "selected": false
+          },
+          {
+            "text": "booking_updated",
+            "value": "booking_updated",
+            "selected": false
+          },
+          {
+            "text": "booking_deleted",
+            "value": "booking_deleted",
+            "selected": false
+          },
+          {
+            "text": "room_created",
+            "value": "room_created",
+            "selected": false
+          },
+          {
+            "text": "room_updated",
+            "value": "room_updated",
+            "selected": false
+          },
+          {
+            "text": "room_deleted",
+            "value": "room_deleted",
+            "selected": false
+          },
+          {
+            "text": "user_created",
+            "value": "user_created",
+            "selected": false
+          },
+          {
+            "text": "user_updated",
+            "value": "user_updated",
+            "selected": false
+          },
+          {
+            "text": "user_deleted",
+            "value": "user_deleted",
+            "selected": false
+          },
+          {
+            "text": "server_error",
+            "value": "server_error",
+            "selected": false
+          },
+          {
+            "text": "report_requested",
+            "value": "report_requested",
+            "selected": false
+          },
+          {
+            "text": "report_downloaded",
+            "value": "report_downloaded",
+            "selected": false
+          },
+          {
+            "text": "job_completed",
+            "value": "job_completed",
+            "selected": false
+          },
+          {
+            "text": "job_dead",
+            "value": "job_dead",
+            "selected": false
+          },
+          {
+            "text": "search",
+            "value": "search",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "События по типам",
+      "description": "Частота действий за выбранный период с фильтром типа.",
+      "type": "barchart",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "xField": "type",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT type,count() AS total FROM analytics.events WHERE $__timeFilter(occurred_at) AND type IN (${event_type:sqlstring}) GROUP BY type ORDER BY total DESC,type",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "События по дням",
+      "description": "Календарные дни UTC.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT toStartOfDay(occurred_at) AS time,count() AS total FROM analytics.events WHERE $__timeFilter(occurred_at) AND type IN (${event_type:sqlstring}) GROUP BY time ORDER BY time",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "События по категориям",
+      "description": "Доли категорий.",
+      "type": "piechart",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "pieType": "donut",
+        "displayLabels": [
+          "percent"
+        ],
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(total)$/",
+          "limit": 20
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT category,count() AS total FROM analytics.events WHERE $__timeFilter(occurred_at) AND type IN (${event_type:sqlstring}) GROUP BY category ORDER BY total DESC",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Активные участники",
+      "description": "Пять участников с наибольшим числом действий.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT user_name,user_role,count() AS actions FROM analytics.events WHERE $__timeFilter(occurred_at) AND type IN (${event_type:sqlstring}) AND user_id>0 AND user_name!='' GROUP BY user_id,user_name,user_role ORDER BY actions DESC,user_name LIMIT 5",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Доля ошибок сервера по дням",
+      "description": "Доля от всех событий; фильтр типов не применяется, иначе знаменатель изменится.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT toStartOfDay(occurred_at) AS time,round(100.0*countIf(type='server_error')/count(),2) AS percent FROM analytics.events WHERE $__timeFilter(occurred_at) GROUP BY time ORDER BY time",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Поиск без результата",
+      "description": "Поисковые запросы без совпадений; фильтр типов не применяется.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 18,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT JSONExtractString(details,'query') AS query,count() AS total FROM analytics.events WHERE $__timeFilter(occurred_at) AND type='search' AND JSONHas(details,'found') AND JSONExtractUInt(details,'found')=0 AND query NOT IN ('','[redacted]') GROUP BY query ORDER BY total DESC,query LIMIT 10",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Последние события",
+      "description": "Последние 20 событий для проверки живой выгрузки.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse16"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse16"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT occurred_at,type,category,user_name,description FROM analytics.events WHERE $__timeFilter(occurred_at) AND type IN (${event_type:sqlstring}) ORDER BY occurred_at DESC,id DESC LIMIT 20",
+          "pluginVersion": "4.8.2"
+        }
+      ]
+    }
+  ],
+  "editable": true
+}

@@ -1,0 +1,24 @@
+Возвращено в очередь: 0
+START d995d9c488465105 search_index attempt=1
+DONE d995d9c488465105 0.16 s
+START 00be22a08b6f77d3 search_index attempt=1
+DONE 00be22a08b6f77d3 1.00 s
+START a88be98e26518cfa search_index attempt=1
+DONE a88be98e26518cfa 1.01 s
+Worker stopped
+Возвращено в очередь: 0
+START 68ab524151834ea8 search_index attempt=1
+DONE 68ab524151834ea8 1.02 s
+Worker stopped
+Возвращено в очередь: 0
+START 88b03dc560574f55 search_index attempt=1
+DONE 88b03dc560574f55 0.05 s
+Worker stopped
+Возвращено в очередь: 0
+START c3b6f7fda03a4c12 search_index attempt=1
+DONE c3b6f7fda03a4c12 0.60 s
+Worker stopped
+Возвращено в очередь: 0
+START efdb30a63c3a3425 search_index attempt=1
+DONE efdb30a63c3a3425 0.82 s
+Worker stopped

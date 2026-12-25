@@ -1,0 +1,178 @@
+{
+    "bookings": 500005,
+    "samples": 5,
+    "before": {
+        "explain": {
+            "subject_contains": {
+                "ms": 112.428,
+                "plan": "Limit  (cost=12521.68..12526.58 rows=42 width=4) (actual time=110.594..112.414 rows=50 loops=1)\n  Buffers: shared hit=8991\n  ->  Gather Merge  (cost=12521.68..12526.58 rows=42 width=4) (actual time=110.593..112.410 rows=50 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=8991\n        ->  Sort  (cost=11521.65..11521.71 rows=21 width=4) (actual time=108.928..108.930 rows=39 loops=3)\n              Sort Key: id\n              Sort Method: top-N heapsort  Memory: 25kB\n              Buffers: shared hit=8991\n              Worker 0:  Sort Method: top-N heapsort  Memory: 25kB\n              Worker 1:  Sort Method: top-N heapsort  Memory: 25kB\n              ->  Parallel Seq Scan on bookings  (cost=0.00..11521.19 rows=21 width=4) (actual time=0.559..108.877 rows=167 loops=3)\n                    Filter: ((subject)::text ~~* '%кварц%'::text)\n                    Rows Removed by Filter: 166502\n                    Buffers: shared hit=8917\nPlanning:\n  Buffers: shared hit=15\nPlanning Time: 0.182 ms\nExecution Time: 112.428 ms"
+            },
+            "date_order": {
+                "ms": 25.622,
+                "plan": "Limit  (cost=18921.12..18926.95 rows=50 width=12) (actual time=23.575..25.609 rows=50 loops=1)\n  Buffers: shared hit=9005\n  ->  Gather Merge  (cost=18921.12..67536.01 rows=416670 width=12) (actual time=23.574..25.605 rows=50 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=9005\n        ->  Sort  (cost=17921.09..18441.93 rows=208335 width=12) (actual time=22.025..22.028 rows=50 loops=3)\n              Sort Key: starts_at, id\n              Sort Method: top-N heapsort  Memory: 26kB\n              Buffers: shared hit=9005\n              Worker 0:  Sort Method: top-N heapsort  Memory: 26kB\n              Worker 1:  Sort Method: top-N heapsort  Memory: 26kB\n              ->  Parallel Seq Scan on bookings  (cost=0.00..11000.35 rows=208335 width=12) (actual time=0.005..11.966 rows=166668 loops=3)\n                    Buffers: shared hit=8917\nPlanning:\n  Buffers: shared hit=12\nPlanning Time: 0.073 ms\nExecution Time: 25.622 ms"
+            },
+            "room_order": {
+                "ms": 0.045,
+                "plan": "Limit  (cost=0.42..12.39 rows=50 width=4) (actual time=0.021..0.039 rows=50 loops=1)\n  Buffers: shared hit=7 read=2\n  ->  Index Scan using bookings_pkey on bookings  (cost=0.42..23166.51 rows=96818 width=4) (actual time=0.020..0.036 rows=50 loops=1)\n        Filter: (room_id = 1)\n        Rows Removed by Filter: 200\n        Buffers: shared hit=7 read=2\nPlanning:\n  Buffers: shared hit=14\nPlanning Time: 0.086 ms\nExecution Time: 0.045 ms"
+            },
+            "expired_tokens": {
+                "ms": 1.852,
+                "plan": "Seq Scan on auth_tokens  (cost=0.00..1417.00 rows=45 width=65) (actual time=0.049..1.837 rows=50 loops=1)\n  Filter: (expires_at < now())\n  Rows Removed by Filter: 49950\n  Buffers: shared hit=667\nPlanning:\n  Buffers: shared hit=16\nPlanning Time: 0.047 ms\nExecution Time: 1.852 ms"
+            },
+            "auth_user_fk": {
+                "ms": 1.584,
+                "plan": "Seq Scan on auth_tokens  (cost=0.00..1292.00 rows=50 width=65) (actual time=0.019..1.578 rows=50 loops=1)\n  Filter: (user_id = 500)\n  Rows Removed by Filter: 49950\n  Buffers: shared hit=667\nPlanning:\n  Buffers: shared hit=5\nPlanning Time: 0.026 ms\nExecution Time: 1.584 ms"
+            },
+            "report_user_fk": {
+                "ms": 1.361,
+                "plan": "Seq Scan on report_requests  (cost=0.00..944.00 rows=50 width=4) (actual time=0.026..1.356 rows=50 loops=1)\n  Filter: (user_id = 500)\n  Rows Removed by Filter: 49950\n  Buffers: shared hit=319\nPlanning:\n  Buffers: shared hit=13\nPlanning Time: 0.035 ms\nExecution Time: 1.361 ms"
+            },
+            "ai_user_fk": {
+                "ms": 0.073,
+                "plan": "Bitmap Heap Scan on ai_jobs  (cost=4.68..155.48 rows=50 width=8) (actual time=0.012..0.067 rows=50 loops=1)\n  Recheck Cond: (user_id = 500)\n  Heap Blocks: exact=50\n  Buffers: shared hit=52\n  ->  Bitmap Index Scan on idx_ai_jobs_user  (cost=0.00..4.67 rows=50 width=0) (actual time=0.006..0.006 rows=50 loops=1)\n        Index Cond: (user_id = 500)\n        Buffers: shared hit=2\nPlanning:\n  Buffers: shared hit=44\nPlanning Time: 0.074 ms\nExecution Time: 0.073 ms"
+            },
+            "room_exists": {
+                "ms": 0.01,
+                "plan": "Result  (cost=0.16..0.17 rows=1 width=1) (actual time=0.004..0.005 rows=1 loops=1)\n  Buffers: shared hit=1\n  InitPlan 1 (returns $0)\n    ->  Seq Scan on bookings  (cost=0.00..15167.06 rows=96818 width=0) (actual time=0.004..0.004 rows=1 loops=1)\n          Filter: (room_id = 1)\n          Buffers: shared hit=1\nPlanning Time: 0.030 ms\nExecution Time: 0.010 ms"
+            },
+            "room_all_old": {
+                "ms": 36.956,
+                "plan": "Gather Merge  (cost=17815.79..27229.35 rows=80682 width=100) (actual time=17.847..33.904 rows=100001 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=8991, temp read=1470 written=1473\n  ->  Sort  (cost=16815.77..16916.62 rows=40341 width=100) (actual time=15.859..17.978 rows=33334 loops=3)\n        Sort Key: starts_at\n        Sort Method: external merge  Disk: 5168kB\n        Buffers: shared hit=8991, temp read=1470 written=1473\n        Worker 0:  Sort Method: external merge  Disk: 3344kB\n        Worker 1:  Sort Method: external merge  Disk: 3248kB\n        ->  Parallel Seq Scan on bookings  (cost=0.00..11521.19 rows=40341 width=100) (actual time=0.006..9.089 rows=33334 loops=3)\n              Filter: (room_id = 1)\n              Rows Removed by Filter: 133335\n              Buffers: shared hit=8917\nPlanning:\n  Buffers: shared hit=15\nPlanning Time: 0.045 ms\nExecution Time: 36.956 ms"
+            }
+        },
+        "http": {
+            "me": {
+                "avg": 6.242,
+                "p95": 6.725,
+                "max": 6.725,
+                "server_avg_ms": 5.782,
+                "sql_avg": 2,
+                "bytes_avg": 92,
+                "rows": 4
+            },
+            "search": {
+                "avg": 232.903,
+                "p95": 235.693,
+                "max": 235.693,
+                "server_avg_ms": 232.219,
+                "sql_avg": 4,
+                "bytes_avg": 11283,
+                "rows": 50
+            },
+            "room_list": {
+                "avg": 273.773,
+                "p95": 308.913,
+                "max": 308.913,
+                "server_avg_ms": 241.264,
+                "sql_avg": 4,
+                "bytes_avg": 21987461,
+                "rows": 100001
+            },
+            "report": {
+                "avg": 102.208,
+                "p95": 107.286,
+                "max": 107.286,
+                "server_avg_ms": 101.338,
+                "sql_avg": 4,
+                "bytes_avg": 485,
+                "rows": 5
+            },
+            "equipment_insert": {
+                "sql_avg": 28,
+                "avg": 16.709,
+                "p95": 16.709,
+                "max": 16.709,
+                "bytes_avg": 581,
+                "rows": 10,
+                "server_avg_ms": 16.262
+            }
+        }
+    },
+    "after": {
+        "explain": {
+            "subject_contains": {
+                "ms": 0.919,
+                "plan": "Limit  (cost=245.99..246.11 rows=50 width=4) (actual time=0.900..0.905 rows=50 loops=1)\n  Buffers: shared hit=491 read=19\n  ->  Sort  (cost=245.99..246.11 rows=50 width=4) (actual time=0.899..0.901 rows=50 loops=1)\n        Sort Key: id\n        Sort Method: top-N heapsort  Memory: 25kB\n        Buffers: shared hit=491 read=19\n        ->  Bitmap Heap Scan on bookings  (cost=55.19..244.58 rows=50 width=4) (actual time=0.103..0.879 rows=500 loops=1)\n              Recheck Cond: ((subject)::text ~~* '%кварц%'::text)\n              Heap Blocks: exact=500\n              Buffers: shared hit=491 read=19\n              ->  Bitmap Index Scan on idx_bookings_subject_trgm  (cost=0.00..55.17 rows=50 width=0) (actual time=0.065..0.065 rows=500 loops=1)\n                    Index Cond: ((subject)::text ~~* '%кварц%'::text)\n                    Buffers: shared hit=10\nPlanning:\n  Buffers: shared hit=23 read=4\nPlanning Time: 0.217 ms\nExecution Time: 0.919 ms"
+            },
+            "date_order": {
+                "ms": 0.035,
+                "plan": "Limit  (cost=0.42..4.00 rows=50 width=12) (actual time=0.022..0.028 rows=50 loops=1)\n  Buffers: shared hit=1 read=3\n  ->  Index Only Scan using idx_bookings_starts_id on bookings  (cost=0.42..35822.75 rows=500005 width=12) (actual time=0.021..0.026 rows=50 loops=1)\n        Heap Fetches: 50\n        Buffers: shared hit=1 read=3\nPlanning:\n  Buffers: shared hit=5\nPlanning Time: 0.033 ms\nExecution Time: 0.035 ms"
+            },
+            "room_order": {
+                "ms": 0.029,
+                "plan": "Limit  (cost=0.42..11.84 rows=50 width=4) (actual time=0.007..0.024 rows=50 loops=1)\n  Buffers: shared hit=9\n  ->  Index Scan using bookings_pkey on bookings  (cost=0.42..23166.51 rows=101468 width=4) (actual time=0.006..0.022 rows=50 loops=1)\n        Filter: (room_id = 1)\n        Rows Removed by Filter: 200\n        Buffers: shared hit=9\nPlanning:\n  Buffers: shared hit=3\nPlanning Time: 0.038 ms\nExecution Time: 0.029 ms"
+            },
+            "expired_tokens": {
+                "ms": 0.054,
+                "plan": "Index Scan using idx_auth_tokens_expires on auth_tokens  (cost=0.29..10.05 rows=53 width=65) (actual time=0.007..0.049 rows=50 loops=1)\n  Index Cond: (expires_at < now())\n  Buffers: shared hit=50 read=2\nPlanning:\n  Buffers: shared hit=20 read=2\nPlanning Time: 0.073 ms\nExecution Time: 0.054 ms"
+            },
+            "auth_user_fk": {
+                "ms": 0.062,
+                "plan": "Bitmap Heap Scan on auth_tokens  (cost=4.68..161.46 rows=50 width=65) (actual time=0.021..0.056 rows=50 loops=1)\n  Recheck Cond: (user_id = 500)\n  Heap Blocks: exact=50\n  Buffers: shared hit=50 read=2\n  ->  Bitmap Index Scan on idx_auth_tokens_user  (cost=0.00..4.67 rows=50 width=0) (actual time=0.016..0.016 rows=50 loops=1)\n        Index Cond: (user_id = 500)\n        Buffers: shared read=2\nPlanning:\n  Buffers: shared hit=5\nPlanning Time: 0.026 ms\nExecution Time: 0.062 ms"
+            },
+            "report_user_fk": {
+                "ms": 0.055,
+                "plan": "Bitmap Heap Scan on report_requests  (cost=4.68..139.18 rows=50 width=4) (actual time=0.011..0.049 rows=50 loops=1)\n  Recheck Cond: (user_id = 500)\n  Heap Blocks: exact=50\n  Buffers: shared hit=50 read=2\n  ->  Bitmap Index Scan on idx_report_requests_user  (cost=0.00..4.67 rows=50 width=0) (actual time=0.006..0.006 rows=50 loops=1)\n        Index Cond: (user_id = 500)\n        Buffers: shared read=2\nPlanning:\n  Buffers: shared hit=12 read=1\nPlanning Time: 0.042 ms\nExecution Time: 0.055 ms"
+            },
+            "ai_user_fk": {
+                "ms": 0.081,
+                "plan": "Bitmap Heap Scan on ai_jobs  (cost=4.68..155.48 rows=50 width=8) (actual time=0.017..0.067 rows=50 loops=1)\n  Recheck Cond: (user_id = 500)\n  Heap Blocks: exact=50\n  Buffers: shared hit=52\n  ->  Bitmap Index Scan on idx_ai_jobs_user  (cost=0.00..4.67 rows=50 width=0) (actual time=0.006..0.006 rows=50 loops=1)\n        Index Cond: (user_id = 500)\n        Buffers: shared hit=2\nPlanning Time: 0.019 ms\nExecution Time: 0.081 ms"
+            },
+            "room_exists": {
+                "ms": 0.017,
+                "plan": "Result  (cost=0.15..0.16 rows=1 width=1) (actual time=0.004..0.005 rows=1 loops=1)\n  Buffers: shared hit=1\n  InitPlan 1 (returns $0)\n    ->  Seq Scan on bookings  (cost=0.00..15167.06 rows=101468 width=0) (actual time=0.004..0.004 rows=1 loops=1)\n          Filter: (room_id = 1)\n          Buffers: shared hit=1\nPlanning Time: 0.027 ms\nExecution Time: 0.017 ms"
+            },
+            "room_all_old": {
+                "ms": 40.592,
+                "plan": "Sort  (cost=26076.55..26330.22 rows=101468 width=100) (actual time=32.046..37.764 rows=100001 loops=1)\n  Sort Key: starts_at\n  Sort Method: external merge  Disk: 11760kB\n  Buffers: shared hit=8592 read=601 written=236, temp read=1470 written=1473\n  ->  Bitmap Heap Scan on bookings  (cost=1902.80..12088.15 rows=101468 width=100) (actual time=3.343..17.078 rows=100001 loops=1)\n        Recheck Cond: (room_id = 1)\n        Heap Blocks: exact=8917\n        Buffers: shared hit=8592 read=601 written=236\n        ->  Bitmap Index Scan on idx_bookings_room_id  (cost=0.00..1877.43 rows=101468 width=0) (actual time=2.513..2.513 rows=100001 loops=1)\n              Index Cond: (room_id = 1)\n              Buffers: shared read=276\nPlanning:\n  Buffers: shared hit=13\nPlanning Time: 0.357 ms\nExecution Time: 40.592 ms"
+            }
+        },
+        "http": {
+            "me": {
+                "avg": 17.335,
+                "p95": 26.01,
+                "max": 26.01,
+                "server_avg_ms": 11.902,
+                "sql_avg": 1,
+                "bytes_avg": 92,
+                "rows": 4
+            },
+            "search": {
+                "avg": 23.287,
+                "p95": 29.435,
+                "max": 29.435,
+                "server_avg_ms": 20,
+                "sql_avg": 4,
+                "bytes_avg": 11283,
+                "rows": 50
+            },
+            "room_list": {
+                "avg": 33.319,
+                "p95": 33.832,
+                "max": 33.832,
+                "server_avg_ms": 29.735,
+                "sql_avg": 4,
+                "bytes_avg": 10651,
+                "rows": 50
+            },
+            "report": {
+                "avg": 116.686,
+                "p95": 126.318,
+                "max": 126.318,
+                "server_avg_ms": 109.342,
+                "sql_avg": 4,
+                "bytes_avg": 485,
+                "rows": 5
+            },
+            "equipment_insert": {
+                "sql_avg": 10,
+                "avg": 63.464,
+                "p95": 63.464,
+                "max": 63.464,
+                "bytes_avg": 581,
+                "rows": 10,
+                "server_avg_ms": 31.588
+            }
+        }
+    }
+}

@@ -1,0 +1,56 @@
+Вход администратора HTTP 200 X-Request-Id 7f2b9a5263130fb7
+{"id":1,"type":"login","category":"auth","user_id":1,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"admin","email":"[email]"},"request_id":"7f2b9a5263130fb7"}
+
+Вход пользователя HTTP 200 X-Request-Id 94fe944804178879
+{"id":2,"type":"login","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"user","email":"[email]"},"request_id":"94fe944804178879"}
+
+Неверный пароль HTTP 401 X-Request-Id ac262e9bd886df2c
+{"id":3,"type":"login_failed","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Неудачный вход","details":{"email":"[email]","reason":"wrong_password"},"request_id":"ac262e9bd886df2c"}
+
+Неизвестный адрес HTTP 401 X-Request-Id 8896db948e89791d
+{"id":4,"type":"login_failed","category":"auth","user_id":null,"entity_type":null,"entity_id":null,"description":"Неудачный вход","details":{"email":"[email]","reason":"unknown_email"},"request_id":"8896db948e89791d"}
+
+Некорректный ввод HTTP 422 X-Request-Id 183c49b7ec1022b0
+{"id":5,"type":"login_failed","category":"auth","user_id":null,"entity_type":null,"entity_id":null,"description":"Некорректные данные входа","details":{"email":"[email]","reason":"invalid_input"},"request_id":"183c49b7ec1022b0"}
+
+Создание бронирования HTTP 201 X-Request-Id 2494c2a517b4c505
+{"id":6,"type":"booking_created","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Создано бронирование №6","details":{"room_id":1,"subject":"Тест журнала"},"request_id":"2494c2a517b4c505"}
+
+Изменение бронирования HTTP 200 X-Request-Id 401280f7702b5ef0
+{"id":7,"type":"booking_updated","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Изменено бронирование №6","details":{"status":["active","done"],"changed":["status"],"room_id":1,"subject":"Тест журнала"},"request_id":"401280f7702b5ef0"}
+
+Удаление бронирования HTTP 204 X-Request-Id adc0262e933af45c
+{"id":9,"type":"booking_deleted","category":"data","user_id":2,"entity_type":"booking","entity_id":6,"description":"Удалено бронирование №6","details":{"room_id":1,"subject":"Тест журнала"},"request_id":"adc0262e933af45c"}
+
+Создание комнаты HTTP 201 X-Request-Id 8e502935d89c96cd
+{"id":10,"type":"room_created","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Создана переговорная №6","details":{"room_number":"EV120"},"request_id":"8e502935d89c96cd"}
+
+Изменение комнаты HTTP 200 X-Request-Id 1034b2567dcd113d
+{"id":11,"type":"room_updated","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Изменена переговорная №6","details":{"changed":["capacity"],"room_number":"EV120"},"request_id":"1034b2567dcd113d"}
+
+Удаление комнаты HTTP 204 X-Request-Id b339d29815e5e7e0
+{"id":12,"type":"room_deleted","category":"data","user_id":1,"entity_type":"room","entity_id":6,"description":"Удалена переговорная №6","details":{"room_number":"EV120"},"request_id":"b339d29815e5e7e0"}
+
+Создание пользователя HTTP 201 X-Request-Id b5273a3554deccad
+{"id":13,"type":"user_created","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Создан пользователь №6","details":{"role":"user"},"request_id":"b5273a3554deccad"}
+
+Изменение пользователя HTTP 200 X-Request-Id fa328fe8806ac48b
+{"id":15,"type":"user_updated","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Изменён пользователь №6","details":{"changed":["name"]},"request_id":"fa328fe8806ac48b"}
+
+Удаление пользователя HTTP 204 X-Request-Id caaf6cb537032c61
+{"id":16,"type":"user_deleted","category":"data","user_id":1,"entity_type":"user","entity_id":6,"description":"Удалён пользователь №6","details":[],"request_id":"caaf6cb537032c61"}
+
+Ошибка сервера HTTP 500 X-Request-Id 3c37a4493d8bf83f
+{"id":17,"type":"server_error","category":"system","user_id":1,"entity_type":null,"entity_id":null,"description":"Ошибка сервера HTTP 500","details":{"file":"EventApiController.php","line":37,"path":"/api/debug/error","class":"RuntimeException","method":"GET","status":500},"request_id":"3c37a4493d8bf83f"}
+
+Заказ CSV HTTP 202 X-Request-Id a9e8abeb6db122d8
+{"id":18,"type":"report_requested","category":"data","user_id":2,"entity_type":"report","entity_id":1,"description":"Заказан CSV-отчёт","details":{"job_id":"f82964ad4bdffd66"},"request_id":"a9e8abeb6db122d8"}
+
+Скачивание CSV HTTP 200 X-Request-Id f3d1500e861a60a0
+{"id":20,"type":"report_downloaded","category":"data","user_id":2,"entity_type":"report","entity_id":1,"description":"Скачан CSV-отчёт","details":{"rows_count":5},"request_id":"f3d1500e861a60a0"}
+
+GET /api/events?type=login&user_id=2&from=2026-12-25&to=2026-12-25&sort=time&limit=1 HTTP 200 X-Total-Count 1
+[{"id":2,"occurred_at":"2026-12-25 12:42:02.833212+00","type":"login","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Успешный вход","details":{"role":"user","email":"[email]"},"ip":"127.0.0.1","request_id":"94fe944804178879","user_name":"Иван Петров"}]
+
+Выход пользователя HTTP 204 X-Request-Id 04dbf8220ed4c1be
+{"id":23,"type":"logout","category":"auth","user_id":2,"entity_type":null,"entity_id":null,"description":"Выход из системы","details":[],"request_id":"04dbf8220ed4c1be"}

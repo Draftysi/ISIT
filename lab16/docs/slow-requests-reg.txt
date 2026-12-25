@@ -1,0 +1,12 @@
+[35] [Tue Dec 22 20:18:43 2026] МЕДЛЕННЫЙ ЗАПРОС POST /api/ai/ask: 132.036 мс; SQL=7
+[34] [Tue Dec 22 20:18:43 2026] МЕДЛЕННЫЙ ЗАПРОС POST /api/rooms/2/ai/summary: 19.208 мс; SQL=4
+[32] [Tue Dec 22 20:18:44 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/ai/jobs/1: 15.593 мс; SQL=2
+[32] [Tue Dec 22 20:18:46 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/ai/jobs/1: 23.033 мс; SQL=2
+[32] [Tue Dec 22 20:18:46 2026] МЕДЛЕННЫЙ ЗАПРОС POST /api/reports: 72.056 мс; SQL=4
+[32] [Tue Dec 22 20:18:48 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/reports/1/download: 18.621 мс; SQL=3
+[32] [Tue Dec 22 20:18:48 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/rooms/2/bookings: 32.837 мс; SQL=4
+[32] [Tue Dec 22 20:18:48 2026] МЕДЛЕННЫЙ ЗАПРОС DELETE /api/rooms/2: 19.624 мс; SQL=3
+[32] [Tue Dec 22 20:18:53 2026] МЕДЛЕННЫЙ ЗАПРОС POST /api/bookings/6/ai/classify: 31.117 мс; SQL=3
+[32] [Tue Dec 22 20:18:53 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings/6: 49.651 мс; SQL=3
+[32] [Tue Dec 22 20:18:53 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/search: 36.846 мс; SQL=7
+[35] [Tue Dec 22 20:18:53 2026] МЕДЛЕННЫЙ ЗАПРОС POST /api/rooms: 47.789 мс; SQL=10

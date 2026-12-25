@@ -1,0 +1,14 @@
+Возвращено в очередь: 0
+START 7a81399743594cb7 demo attempt=1
+RETRY 7a81399743594cb7 Учебная ошибка: fail
+START 2daf8e84fcaaa698 demo attempt=1
+RETRY 2daf8e84fcaaa698 Учебная ошибка: flaky
+START 7a81399743594cb7 demo attempt=2
+RETRY 7a81399743594cb7 Учебная ошибка: fail
+START 2daf8e84fcaaa698 demo attempt=2
+RETRY 2daf8e84fcaaa698 Учебная ошибка: flaky
+START 7a81399743594cb7 demo attempt=3
+DEAD 7a81399743594cb7 Учебная ошибка: fail
+START 2daf8e84fcaaa698 demo attempt=3
+DONE 2daf8e84fcaaa698 1.00 s
+Worker stopped

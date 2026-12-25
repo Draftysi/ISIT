@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START f82964ad4bdffd66 report attempt=1
+DONE f82964ad4bdffd66 0.03 s
+Worker stopped

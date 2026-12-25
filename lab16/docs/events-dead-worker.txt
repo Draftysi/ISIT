@@ -1,0 +1,8 @@
+Возвращено в очередь: 0
+START 3f486448f52e39e6 demo attempt=1
+RETRY 3f486448f52e39e6 Учебная ошибка: fail
+START 3f486448f52e39e6 demo attempt=2
+RETRY 3f486448f52e39e6 Учебная ошибка: fail
+START 3f486448f52e39e6 demo attempt=3
+DEAD 3f486448f52e39e6 Учебная ошибка: fail
+Worker stopped
