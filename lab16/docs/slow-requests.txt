@@ -1,0 +1,12 @@
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 26.688 мс; SQL=2
+[48] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 13.472 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 15.730 мс; SQL=2
+[48] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 15.144 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 17.667 мс; SQL=2
+[48] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 12.778 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 11.619 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 9.158 мс; SQL=2
+[48] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 21.529 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 13.234 мс; SQL=2
+[48] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 18.714 мс; SQL=2
+[49] [Tue Dec 22 20:14:14 2026] МЕДЛЕННЫЙ ЗАПРОС GET /api/bookings: 21.533 мс; SQL=2

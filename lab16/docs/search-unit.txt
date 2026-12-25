@@ -1,0 +1,8 @@
+[PASS] single shard, zero replicas
+[PASS] text versus keyword and integer
+[PASS] multi_match weighted fields and fuzziness
+[PASS] term filters and paging
+[PASS] safe highlighting
+[PASS] prefix suggestion and facets
+[PASS] custom synonym filter
+Total: 7; Passed: 7

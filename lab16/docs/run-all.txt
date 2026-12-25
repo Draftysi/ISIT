@@ -1,0 +1,15 @@
+[PASS] ai-check-stub: 24
+[PASS] api-tests: 26
+[PASS] cache-tests: 25
+[PASS] queue-tests: 29
+[PASS] events-unit: 5
+[PASS] events-tests: 55
+[PASS] ai-tests: 55
+[PASS] search-unit: 7
+[PASS] search-tests: 45
+[PASS] analytics-tests: 14
+[PASS] analytics-compare: 7
+[PASS] grafana-tests: 8
+[PASS] e2e-tests: 44; skipped 0
+[PASS] docs-check: 17
+Total: 361; Passed: 361; Failed: 0; Skipped scenarios: 0

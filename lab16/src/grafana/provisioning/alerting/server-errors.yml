@@ -1,0 +1,57 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: lab16-errors
+    folder: LAB16
+    interval: 1m
+    rules:
+      - uid: lab16-server-errors
+        title: Ошибок сервера за последний час больше 20
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: clickhouse16
+            model:
+              refId: A
+              datasource: {type: grafana-clickhouse-datasource, uid: clickhouse16}
+              editorType: sql
+              queryType: timeseries
+              format: 0
+              rawSql: "SELECT now() AS time,count() AS errors FROM analytics.events WHERE type='server_error' AND occurred_at >= now()-INTERVAL 1 HOUR AND occurred_at <= now()"
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: B
+            relativeTimeRange: {from: 0, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource: {type: __expr__, uid: __expr__}
+              type: reduce
+              expression: A
+              reducer: last
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 0, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              datasource: {type: __expr__, uid: __expr__}
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [20]}
+                  operator: {type: and}
+                  query: {params: [C]}
+                  reducer: {type: last, params: []}
+                  type: query
+              intervalMs: 1000
+              maxDataPoints: 43200
+        noDataState: NoData
+        execErrState: Error
+        for: 0s
+        annotations:
+          summary: Проверить журнал серверных ошибок и состояние приложения.
+        labels: {severity: warning, lab: lab14}
+        isPaused: false

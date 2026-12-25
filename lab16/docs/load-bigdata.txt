@@ -1,0 +1,2 @@
+PostgreSQL: 5 bookings before; added 500000; total 500005; 15.649 s
+Additional fixture: 50000 auth tokens, 50000 report_requests, 50000 ai_jobs.

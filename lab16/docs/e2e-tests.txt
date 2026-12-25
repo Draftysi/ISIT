@@ -1,0 +1,49 @@
+[PASS] Без токена | expected: 401 | actual: 401
+[PASS] Пользователь авторизован | expected: 200 | actual: 200
+[PASS] Оптимизация: проверка токена один SQL | expected: X-DB-Queries=1 | actual: 1
+[PASS] Метрика времени ответа | expected: >=0 ms | actual: 9.667 ms
+[PASS] Создание бронирования | expected: 201 | actual: 201
+[PASS] Журнал создания: автор и request_id | expected: user=2, matching request_id | actual: {"id":4,"user_id":2,"type":"booking_created","request_id":"3c80bf8e6379e6d5","details":"{\"room_id\": 2, \"subject\": \"Сквозноесовещание eeea2d\"}"}
+[PASS] Кеш записи | expected: MISS → HIT | actual: ["MISS","HIT"]
+[PASS] Чужая запись не изменяется | expected: 403 | actual: 403
+[PASS] Смена статуса | expected: 200 | actual: 200
+[PASS] Смена состояния создаёт фоновую задачу | expected: X-Job-Id, очередь не пуста | actual: ["8e9ed933a0fbc720",{"queued":1,"processing":0,"delayed":0,"dead":0,"oldest_queued_age_seconds":0}]
+[PASS] Журнал изменения: автор и номер запроса | expected: user=2 | actual: {"id":5,"user_id":2,"type":"booking_updated","request_id":"a9683236b5a4744e","details":"{\"status\": [\"active\", \"done\"], \"changed\": [\"status\"], \"room_id\": 2, \"subject\": \"Сквозноесовещание eeea2d\"}"}
+[PASS] До воркера уведомления ещё нет | expected: нет job_id | actual: 8e9ed933a0fbc720
+[PASS] После воркера уведомление получено | expected: одна запись job_id | actual: 1
+[PASS] Событие воркера связано с запросом | expected: same request_id | actual: {"id":6,"user_id":2,"type":"job_completed","request_id":"a9683236b5a4744e","details":"{\"job_id\": \"8e9ed933a0fbc720\", \"attempt\": 1, \"job_type\": \"notification\"}"}
+[PASS] Автор не получает уведомление вместо админа | expected: нет job_id | actual: 0
+[PASS] Кеш инвалидирован после изменения | expected: MISS + done | actual: ["MISS","done"]
+[PASS] Поиск новой записи | expected: 200 + new ID + opensearch | actual: [200,"opensearch",[6]]
+[PASS] Поисковый запрос записан в журнал | expected: search event | actual: {"id":9,"user_id":2,"type":"search","request_id":"f790d12ebeae0aab","details":"{\"found\": 1, \"query\": \"Сквозноесовещание\", \"engine\": \"opensearch\", \"status\": \"\", \"room_id\": null, \"took_ms\": 32.515}"}
+[PASS] Событие выгружено в ClickHouse | expected: 1 | actual: 1
+[PASS] Аналитический запрос видит событие | expected: n>=1 | actual: [{"type":"booking_created","n":1}]
+[PASS] AI резюме существующей записи | expected: 200 | actual: 200
+[PASS] Ответ привязан к теме | expected: contains title | actual: Резюме: «Сквозноесовещание eeea2d» запланировано на 2030-01-15 с 10:00–11:00. Статус: завершено.
+[PASS] AI-кеш | expected: HIT | actual: HIT
+[PASS] RAG найдёт собственную запись | expected: source id 6 | actual: [6]
+[PASS] Резюме комнаты обычным участником | expected: 202 | actual: 202
+[PASS] Защита чужой AI-заявки | expected: 403 | actual: 403
+[PASS] Воркер AI завершает задачу | expected: done | actual: done
+[PASS] CSV-отчёт заказан | expected: 202 | actual: 202
+[PASS] CSV-отчёт готов | expected: 200 + тема в CSV | actual: [200,true]
+[PASS] Постраничный список переговорной | expected: 1 запись, total>=2 | actual: ["2",1]
+[PASS] Защита комнаты с бронированиями | expected: 409 | actual: 409
+[PASS] Безопасный повторный init-db | expected: unchanged data | actual: [6,6,"Database already initialized; data untouched."]
+[PASS] Без Redis вход и чтение | expected: 200 BYPASS | actual: [200,"BYPASS"]
+[PASS] Без Redis изменение не лжёт об очереди | expected: 200, no X-Job-Id, unavailable | actual: [200,null,"unavailable"]
+[PASS] Без Redis отчёт возвращает 503 | expected: 503 | actual: 503
+[PASS] Без Redis AI не расходует бюджет | expected: 502 | actual: 502
+[PASS] При отказе OpenSearch поиск PostgreSQL | expected: 200 postgres | actual: [200,"postgres"]
+[PASS] При отказе PostgreSQL честный 503 | expected: 503 safe message | actual: [503,"База данных или сервис недоступны. Повторите позже."]
+[PASS] Отказ ClickHouse сохраняет событие в PG/outbox | expected: 200 + pending | actual: [200,26,1]
+[PASS] Воркер при отказе ClickHouse не падает | expected: exit 0; delayed export | actual: Возвращено в очередь: 0
+START cc980ec054a47a21 events_export attempt=1
+DONE cc980ec054a47a21 0.02 s
+Worker stopped
+e недоступен
+[PASS] Классификация остаётся советом | expected: priority + исходный статус | actual: ["medium","active"]
+[PASS] Нет совпадений | expected: 200 empty results | actual: [200,0]
+[PASS] Пакетное оборудование N+1 | expected: 201, <=12 SQL | actual: [201,"10"]
+[PASS] Индексы в действительной схеме | expected: all 7 present | actual: ["idx_bookings_subject_trgm","idx_bookings_starts_id","idx_bookings_room_id","idx_auth_tokens_expires","idx_report_requests_user","idx_auth_tokens_user","idx_ai_jobs_user"]
+Total: 44; Passed: 44; Failed: 0; Skipped: 0

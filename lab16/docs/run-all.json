@@ -1,0 +1,91 @@
+{
+    "profile": "full",
+    "results": [
+        {
+            "suite": "ai-check-stub",
+            "passed": 24,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "api-tests",
+            "passed": 26,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "cache-tests",
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "queue-tests",
+            "passed": 29,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "events-unit",
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "events-tests",
+            "passed": 55,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "ai-tests",
+            "passed": 55,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "search-unit",
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "search-tests",
+            "passed": 45,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "analytics-tests",
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "analytics-compare",
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "grafana-tests",
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "e2e-tests",
+            "passed": 44,
+            "failed": 0,
+            "skipped": 0
+        },
+        {
+            "suite": "docs-check",
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0
+        }
+    ],
+    "passed": 361,
+    "failed_suites": 0
+}

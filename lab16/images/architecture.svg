@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="680" viewBox="0 0 1160 680">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#46687e"/></marker></defs>
+<rect width="1160" height="680" fill="#f3f6f9"/>
+<style>text{font-family:Arial,sans-serif;fill:#253b53;font-size:17px}.title{font-size:25px;font-weight:bold}.small{font-size:14px}.box{fill:white;stroke:#9cb7ca;stroke-width:2;rx:12}.opt{fill:#fff6e8;stroke:#cfab6d;stroke-width:2;rx:12}.l{fill:none;stroke:#46687e;stroke-width:2;marker-end:url(#arrow)}</style>
+<text x="32" y="46" class="title">Бронирование переговорных — архитектура</text>
+<rect class="box" x="30" y="100" width="220" height="93"/><text x="140" y="132" text-anchor="middle">HTML / CSS / JS</text><text x="140" y="154" class="small" text-anchor="middle">Вход, бронирования, AI</text>
+<rect class="box" x="305" y="100" width="250" height="93"/><text x="430" y="132" text-anchor="middle">PHP REST API</text><text x="430" y="154" text-anchor="middle" class="small">Токен, роли, метрики</text>
+<path class="l" d="M250 145H305"/><text x="277" y="132" class="small" text-anchor="middle">HTTP</text>
+<rect class="box" x="620" y="100" width="240" height="93"/><text x="740" y="132" text-anchor="middle">PostgreSQL</text><text x="740" y="154" text-anchor="middle" class="small">Записи, токены, заявки</text>
+<path class="l" d="M555 145H620"/><text x="588" y="132" class="small" text-anchor="middle">SQL</text>
+<rect class="box" x="305" y="255" width="250" height="93"/><text x="430" y="285" text-anchor="middle">Redis</text><text x="430" y="307" text-anchor="middle" class="small">Кеш, лимиты, очередь</text>
+<path class="l" d="M430 193V255"/>
+<rect class="box" x="620" y="255" width="240" height="93"/><text x="740" y="285" text-anchor="middle">Воркер</text><text x="740" y="307" text-anchor="middle" class="small">Уведомления, CSV, AI</text>
+<path class="l" d="M555 301H620"/><path class="l" d="M740 255V193"/>
+<rect class="box" x="30" y="255" width="220" height="93"/><text x="140" y="285" text-anchor="middle">AI Service</text><text x="140" y="307" text-anchor="middle" class="small">mock / Claude / OpenAI</text>
+<path class="l" d="M305 302H250"/>
+<rect class="opt" x="915" y="100" width="215" height="93"/><text x="1022" y="132" text-anchor="middle">Журнал / outbox</text><text x="1022" y="154" text-anchor="middle" class="small">События в PostgreSQL</text>
+<path class="l" d="M860 145H915"/>
+<rect class="opt" x="915" y="255" width="215" height="93"/><text x="1022" y="285" text-anchor="middle">ClickHouse</text><text x="1022" y="307" text-anchor="middle" class="small">Аналитическая копия</text>
+<path class="l" d="M1022 193V255"/>
+<rect class="opt" x="915" y="415" width="215" height="93"/><text x="1022" y="445" text-anchor="middle">Grafana</text><text x="1022" y="467" text-anchor="middle" class="small">Дашборд, оповещения</text>
+<path class="l" d="M1022 348V415"/>
+<rect class="opt" x="620" y="415" width="240" height="93"/><text x="740" y="445" text-anchor="middle">OpenSearch</text><text x="740" y="467" text-anchor="middle" class="small">Поисковый индекс</text>
+<path class="l" d="M740 348V415"/>
+<path class="l" d="M620 460H430V348"/><text x="491" y="445" class="small">поиск / fallback PG</text>
+<text x="32" y="575" class="title">Основной профиль и расширенный</text>
+<rect class="box" x="32" y="598" width="24" height="24"/><text x="70" y="616" class="small">Light: клиент, API, PostgreSQL, Redis, воркер, mock AI.</text>
+<rect class="opt" x="32" y="636" width="24" height="24"/><text x="70" y="654" class="small">Full: добавлены OpenSearch, ClickHouse, Grafana. Журнал PostgreSQL есть в обоих режимах.</text>
+</svg>

@@ -1,0 +1,25 @@
+[PASS] Claude success: text + tokens | {"text":"Первый блок\nВторой блок","input_tokens":12,"output_tokens":8}
+[PASS] Claude 401 | expected 401; retry=no
+[PASS] Claude 400 | expected 400; retry=no
+[PASS] Claude 500 | expected 500; retry=yes
+[PASS] Claude 429 | expected 429; retry=yes
+[PASS] Claude badjson | expected 502; retry=no
+[PASS] Claude missing | expected 502; retry=no
+[PASS] Claude timeout | expected 502; retry=yes
+[PASS] Claude неверный ключ
+[PASS] Claude нестабильный: 3 попытки | [500,1000]
+[PASS] Claude неверный ключ: без повторов
+[PASS] Claude Retry-After соблюдён, максимум 3 попытки | [1000,1000]
+[PASS] OpenAI success: text + tokens | {"text":"Ответ OpenAI-совместимой заглушки","input_tokens":10,"output_tokens":7}
+[PASS] OpenAI 401 | expected 401; retry=no
+[PASS] OpenAI 400 | expected 400; retry=no
+[PASS] OpenAI 500 | expected 500; retry=yes
+[PASS] OpenAI 429 | expected 429; retry=yes
+[PASS] OpenAI badjson | expected 502; retry=no
+[PASS] OpenAI missing | expected 502; retry=no
+[PASS] OpenAI timeout | expected 502; retry=yes
+[PASS] OpenAI неверный ключ
+[PASS] OpenAI нестабильный: 3 попытки | [500,1000]
+[PASS] OpenAI неверный ключ: без повторов
+[PASS] OpenAI Retry-After соблюдён, максимум 3 попытки | [1000,1000]
+Total: 24; Passed: 24; Failed: 0

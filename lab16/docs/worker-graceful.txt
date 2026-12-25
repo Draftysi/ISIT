@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START c4986eb836ba07b8 demo attempt=1
+DONE c4986eb836ba07b8 20.03 s
+Worker stopped

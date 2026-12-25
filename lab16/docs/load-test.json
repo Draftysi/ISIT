@@ -1,0 +1,42 @@
+[
+    {
+        "concurrency": 1,
+        "requests": 100,
+        "ok": 100,
+        "errors": 0,
+        "rps": 46.35,
+        "avg": 21.558,
+        "p95": 31.596,
+        "max": 104.213
+    },
+    {
+        "concurrency": 10,
+        "requests": 100,
+        "ok": 100,
+        "errors": 0,
+        "rps": 269.6,
+        "avg": 34.937,
+        "p95": 60.754,
+        "max": 108.056
+    },
+    {
+        "concurrency": 50,
+        "requests": 100,
+        "ok": 100,
+        "errors": 0,
+        "rps": 263.79,
+        "avg": 146.832,
+        "p95": 313.72,
+        "max": 378.97
+    },
+    {
+        "concurrency": 100,
+        "requests": 100,
+        "ok": 100,
+        "errors": 0,
+        "rps": 202.13,
+        "avg": 229.871,
+        "p95": 419.512,
+        "max": 494.507
+    }
+]
