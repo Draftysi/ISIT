@@ -1,0 +1,215 @@
+{
+  "cache": [
+    {
+      "method": "POST",
+      "path": "/api/ai/describe",
+      "status": 200,
+      "cache": "MISS",
+      "retryAfter": null,
+      "body": {
+        "description": "Предлагаемый план встречи: Проверка кеша 15. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "text": "Предлагаемый план встречи: Проверка кеша 15. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "cache": "MISS",
+        "cached": false,
+        "model": "mock-room-booking-v1",
+        "took_ms": 11.7
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/describe",
+      "status": 200,
+      "cache": "HIT",
+      "retryAfter": null,
+      "body": {
+        "description": "Предлагаемый план встречи: Проверка кеша 15. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "text": "Предлагаемый план встречи: Проверка кеша 15. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "cache": "HIT",
+        "cached": true,
+        "model": "mock-room-booking-v1",
+        "took_ms": 64.52
+      }
+    }
+  ],
+  "limits": [
+    {
+      "method": "POST",
+      "path": "/api/ai/describe",
+      "status": 200,
+      "cache": "MISS",
+      "retryAfter": null,
+      "body": {
+        "description": "Предлагаемый план встречи: Совещание первое. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "text": "Предлагаемый план встречи: Совещание первое. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "cache": "MISS",
+        "cached": false,
+        "model": "mock-room-booking-v1",
+        "took_ms": 11.37
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/describe",
+      "status": 200,
+      "cache": "MISS",
+      "retryAfter": null,
+      "body": {
+        "description": "Предлагаемый план встречи: Совещание второе. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "text": "Предлагаемый план встречи: Совещание второе. Уточнить повестку и участников, согласовать ожидаемый результат.",
+        "input_tokens": 84,
+        "output_tokens": 28,
+        "cache": "MISS",
+        "cached": false,
+        "model": "mock-room-booking-v1",
+        "took_ms": 7.79
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/describe",
+      "status": 429,
+      "cache": null,
+      "retryAfter": "36",
+      "body": {
+        "error": "Лимит запросов AI исчерпан",
+        "errors": {}
+      }
+    }
+  ],
+  "journal": [
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "rate_limited",
+        "took_ms": 2.99,
+        "attempts": 0,
+        "function": "describe",
+        "http_code": 429,
+        "input_chars": 335,
+        "input_tokens": 0,
+        "output_chars": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 7.8,
+        "attempts": 1,
+        "function": "describe",
+        "http_code": 200,
+        "input_chars": 335,
+        "input_tokens": 84,
+        "output_chars": 109,
+        "output_tokens": 28
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 11.4,
+        "attempts": 1,
+        "function": "describe",
+        "http_code": 200,
+        "input_chars": 335,
+        "input_tokens": 84,
+        "output_chars": 109,
+        "output_tokens": 28
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "cached",
+        "took_ms": 64.81,
+        "attempts": 0,
+        "function": "describe",
+        "http_code": 200,
+        "input_chars": 335,
+        "input_tokens": 0,
+        "output_chars": 109,
+        "output_tokens": 0
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 11.72,
+        "attempts": 1,
+        "function": "describe",
+        "http_code": 200,
+        "input_chars": 335,
+        "input_tokens": 84,
+        "output_chars": 109,
+        "output_tokens": 28
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 5.77,
+        "attempts": 1,
+        "function": "room_summary",
+        "http_code": 200,
+        "input_chars": 474,
+        "input_tokens": 119,
+        "output_chars": 99,
+        "output_tokens": 25
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 1.7,
+        "attempts": 1,
+        "function": "ask",
+        "http_code": 200,
+        "input_chars": 528,
+        "input_tokens": 132,
+        "output_chars": 98,
+        "output_tokens": 25
+      }
+    },
+    {
+      "type": "ai_request",
+      "category": "ai",
+      "details": {
+        "model": "mock-room-booking-v1",
+        "status": "success",
+        "took_ms": 3.26,
+        "attempts": 1,
+        "function": "describe",
+        "http_code": 200,
+        "input_chars": 357,
+        "input_tokens": 90,
+        "output_chars": 131,
+        "output_tokens": 33
+      }
+    }
+  ]
+}

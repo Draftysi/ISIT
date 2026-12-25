@@ -1,0 +1,1 @@
+Local Docker verification: 219/219 checks passed; worker started; browser summary confirmed.

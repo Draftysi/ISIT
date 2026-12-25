@@ -1,0 +1,4 @@
+Возвращено в очередь: 0
+START d3da38a66f0f0778 notification attempt=1
+DONE d3da38a66f0f0778 2.03 s
+Worker stopped
